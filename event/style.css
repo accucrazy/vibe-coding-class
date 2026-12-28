@@ -1,0 +1,91 @@
+/* 奶油白底、酒紅按鈕、焦糖色蛋糕 */
+:root {
+  --wine: #762738;
+  --ink: #432d26;
+  --paper: #fbf6eb;
+  --gold: #916333;
+  font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0 auto; max-width: 1150px; padding: 0 5vw; }
+header, footer { display: flex; align-items: center; color: var(--wine); }
+header { gap: 14px; padding: 26px 0; letter-spacing: .12em; }
+header b { font: italic 42px Georgia, serif; letter-spacing: -.05em; }
+small { margin-left: auto; font-size: 13px; }
+main { display: grid; grid-template-columns: 43% 1fr; background: #fffcf6; box-shadow: 0 15px 60px #7e532512; }
+img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+article { padding: 50px 10%; align-self: center; }
+h1, h2 { font-family: "Songti TC", "Noto Serif TC", serif; }
+h1 { font-size: clamp(38px, 5vw, 66px); color: var(--wine); margin: 8px 0 28px; letter-spacing: .07em; }
+h2 { font-size: 25px; line-height: 1.5; margin: 0; }
+p { line-height: 1.8; margin: 12px 0; }
+#product { margin: 0; color: var(--gold); letter-spacing: .12em; }
+button, a { display: block; text-align: center; width: 100%; font: inherit; }
+button { margin: 28px 0 16px; padding: 15px; border: 0; color: white; background: var(--wine); font-size: 19px; letter-spacing: .12em; cursor: pointer; border-radius: 4px; touch-action: manipulation; }
+button:hover { background: #591527; }
+button:active { transform: translateY(1px); }
+a { color: var(--wine); text-underline-offset: 5px; padding: 6px; }
+footer { font-size: 13px; color: #76584b; justify-content: center; padding: 24px 0; line-height: 1.6; }
+.stats { display: flex; justify-content: space-between; font-size: 15px; }
+strong { color: var(--wine); font-size: 24px; font-variant-numeric: tabular-nums; }
+#play { text-align: center; }
+#play strong { font-size: 34px; }
+progress { width: 100%; height: 12px; accent-color: var(--wine); }
+.board { padding: 66px 0 27px 20%; }
+#cake, #cake i {
+  position: relative;
+  height: 86px;
+  background: repeating-linear-gradient(#edb568 0 7px, #aa5728 7px 9px);
+  border-radius: 4px;
+  box-shadow: 0 8px 9px #53291824;
+}
+#cake::before, #cake i::before {
+  content: "";
+  position: absolute;
+  inset: -24px 0 100%;
+  background: linear-gradient(160deg,#b56322,#80361a);
+  transform: skewX(-30deg);
+  transform-origin: bottom;
+}
+#cake i { position: absolute; left: 0; width: 10%; }
+#knife {
+  position: absolute;
+  z-index: 1;
+  top: -50px;
+  left: 10%;
+  width: 12px;
+  height: 55px;
+  transform: skewX(-15deg);
+  border-radius: 6px;
+  background: linear-gradient(#54251e 38%,#888 38%,#ddd 88%,#aaa);
+}
+#action { user-select: none; -webkit-user-select: none; }
+#action:disabled { opacity: .65; }
+#total { font-size: 44px; color: var(--wine); }
+@media (max-width: 760px) {
+  header { padding: 10px 0; }
+  header b { font-size: 32px; }
+  main { display: block; }
+  img { display: block; height: clamp(100px, 23vh, 200px); object-position: center 63%; }
+  article { padding: 24px 7%; }
+  h1 { margin: 4px 0 14px; }
+  h2 { font-size: 21px; }
+  button { margin-top: 18px; }
+  .stats { font-size: 13px; }
+  strong { font-size: 21px; }
+  footer { font-size: 11px; text-align: center; padding: 14px 0; }
+  main:has(#play:not([hidden])) img { display: none; }
+}
+@media (max-height: 500px) {
+  header, footer, img { display: none; }
+  main { display: block; }
+  article { padding: 12px 5%; }
+  h1 { font-size: 26px; margin: 0; }
+  .board { padding-block: 45px 5px; }
+  #cake { height: 36px; }
+  #play p { margin: 3px 0; }
+  button { margin: 8px 0; padding: 9px; }
+}

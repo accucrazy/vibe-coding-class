@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>蛋糕連切賽｜阿默蛋糕</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="settings.js"></script>
+  <script defer src="game.js"></script>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23732238'/%3E%3Cpath d='M6 12h20v3H6zm0 5h20v3H6zm0 5h20v3H6z' fill='%23f1d18c'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header><b>Amo</b> 阿默蛋糕 <small>課堂示範</small></header>
+  <main>
+    <img src="cake.jpg" alt="金黃多層的奶油蛋糕薄片與一杯茶">
+    <article>
+      <p id="product"></p>
+      <h1 id="title"></h1>
+      <section id="intro">
+        <h2 id="lead"></h2>
+        <p id="rules"></p>
+      </section>
+      <section id="play" hidden>
+        <div class="stats">
+          <span>剩餘 <strong id="time"></strong> 秒</span>
+          <span>已切 <strong id="count">0</strong> 片</span>
+        </div>
+        <progress id="progress" max="1" value="1" aria-label="剩餘時間"></progress>
+        <div class="board" aria-hidden="true">
+          <div id="cake"><span id="knife"></span></div>
+        </div>
+        <p>連點下方按鈕或連按空白鍵</p>
+      </section>
+      <section id="result" hidden aria-live="polite">
+        <h2 id="total"></h2>
+        <p id="summary"></p>
+      </section>
+      <button id="action" type="button">開始挑戰</button>
+      <a id="productLink"></a>
+    </article>
+  </main>
+  <footer>阿默蛋糕 × Vibe Coding 實作課　｜　示意圖與遊戲數值僅供教學</footer>
+</body>
+</html>

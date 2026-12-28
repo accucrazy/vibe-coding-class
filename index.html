@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿默蛋糕｜會做簡報，就看得懂網頁</title>
+  <link rel="stylesheet" href="theory.css">
+  <script defer src="theory.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="會做簡報，就看得懂網頁">
+  <meta property="og:description" content="阿默蛋糕行銷團隊 Vibe Coding 課。每講完一段觀念，就動手試一次。">
+  <meta property="og:image" content="https://accucrazy.github.io/vibe-coding-class/event/cake.jpg">
+  <meta property="og:url" content="https://accucrazy.github.io/vibe-coding-class/">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23732238'/%3E%3Cpath d='M6 12h20v3H6zm0 5h20v3H6zm0 5h20v3H6z' fill='%23f1d18c'/%3E%3C/svg%3E">
+</head>
+<body>
+<main>
+  <section class="photo">
+    <div>
+      <p class="eyebrow">阿默蛋糕　行銷團隊 Vibe Coding 課</p>
+      <h1>會做簡報<br>就看得懂網頁</h1>
+      <p>HTML 是什麼、Python 是什麼<br>電腦怎麼照著代碼做事，AI 又幫了哪一段</p>
+      <a class="button" href="#2">開始上課 →</a>
+    </div>
+    <img src="event/cake.jpg" alt="荷蘭貴族手工蛋糕示意圖">
+    <aside class="say" hidden>大家好，今天不教你們背指令。我想先把一件事講清楚，就是電腦到底怎麼把一堆英文字變成畫面。你們天天在做簡報，其實已經懂一半了。等一下你會發現，做網頁跟做 PPT 是同一件事。</aside>
+  </section>
+
+  <section data-chapter="開場">
+    <h2>先玩一局，你能切幾片？</h2>
+    <div class="body split demo">
+      <div><h3>15 秒蛋糕連切賽</h3><p>狂點「切一片」，或是連按空白鍵。<br>片數最多的人贏。</p><a href="event/index.html" class="button" target="_blank">開啟遊戲 ↗</a></div>
+      <img class="phone" src="slides/game.jpg" alt="連切賽的倒數與片數">
+    </div>
+    <aside class="say" hidden>先玩再說。給大家一分鐘，切最多的喊出來。玩完我問一個問題，你覺得這個遊戲是用什麼東西做的？先不用答對，猜就好。</aside>
+  </section>
+
+  <section data-chapter="開場">
+    <h2>把這個遊戲打開來，裡面全部都是字</h2>
+    <div class="body split wide-right">
+      <div class="big-number"><strong>7,610</strong><span>個字，加上一張蛋糕照片</span></div>
+      <div class="lesson-tabs files">
+        <div class="options"><button aria-pressed="true">index.html</button><button aria-pressed="false">style.css</button><button aria-pressed="false">settings.js</button><button aria-pressed="false">game.js</button></div>
+        <div>
+          <pre class="code">&lt;article&gt;
+  &lt;p id="product"&gt;&lt;/p&gt;
+  &lt;h1 id="title"&gt;&lt;/h1&gt;
+  &lt;section id="intro"&gt;
+    &lt;h2 id="lead"&gt;&lt;/h2&gt;
+    &lt;p id="rules"&gt;&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section id="play" hidden&gt;
+…</pre>
+          <pre class="code" hidden>:root {
+  --wine: #762738;
+  --ink: #432d26;
+  --paper: #fbf6eb;
+  --gold: #916333;
+  font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+…</pre>
+          <pre class="code" hidden>// 講師與學員可以先改這裡，存檔後重新整理活動頁。
+const settings = {
+  title: '蛋糕連切賽',
+  product: '荷蘭貴族手工蛋糕',
+  seconds: 15,
+  link: 'https://www.amo.com.tw/tw/pastries/detail/c_id/1/i_id/2',
+  cta: '認識這款蛋糕'
+};</pre>
+          <pre class="code" hidden>function cut() {
+  if (performance.now() &gt;= deadline) {
+    finish();
+    return;
+  }
+  slices++;
+  byId('count').textContent = slices;
+  const piece = document.createElement('i');
+  cake.append(piece);
+…</pre>
+        </div>
+      </div>
+    </div>
+    <aside class="say" hidden>剛才那個遊戲就是四個純文字檔加一張照片，用記事本就能打開，畫面上每個檔案我只放一小段。看不懂沒關係，你先記得一件事，它就是字，七千多個字，比一篇部落格長一點。這些字就叫代碼，也有人叫程式碼。今天就是要講，為什麼打幾行字，會跑出一個可以玩的東西。</aside>
+  </section>
+
+  <section class="chapter" data-chapter="開場" id="toc">
+    <h2>每講完一段，就動手試一次</h2>
+    <div class="route">
+      <div><a data-to="c-code"><b>代碼是什麼</b><span>寫給機器看的食譜</span></a><a class="do" data-to="stop1">動手 1<br>改一個數字</a></div>
+      <div><a data-to="c-web"><b>網頁是什麼</b><span>用文字寫的簡報</span></a><a class="do" data-to="stop2">動手 2<br>拆開一個網頁</a></div>
+      <div><a data-to="c-python"><b>Python 是什麼</b><span>在後場負責算的人</span></a><a class="do" data-to="stop3">動手 3<br>成績還在嗎</a></div>
+      <div><a data-to="c-ai"><b>AI 幫了哪一段</b><span>把你的話翻成代碼</span></a><a class="do" data-to="stop4">動手 4<br>用 Claude Code 做</a></div>
+      <div><a data-to="c-net"><b>怎麼上線</b><span>變成一個網址</span></a><a class="do" data-to="stop5">動手 5<br>傳給別人玩</a></div>
+    </div>
+    <aside class="say" hidden>今天分五段，每一段都是先講觀念，再馬上動手試一次。上面那排是觀念，下面那排是動手。觀念懂了，步驟忘了沒關係，回家打開同一個網址，從這一頁點進去就可以再做一次。</aside>
+  </section>
+
+  <section data-chapter="代碼是什麼" id="c-code">
+    <h2>代碼就是寫給電腦看的食譜</h2>
+    <div class="body recipe">
+      <div class="head"><i class="art art9"></i><b>師傅看的食譜</b></div><div class="head"><i class="art art1"></i><b>電腦看的代碼</b></div>
+      <span>先拿一條蛋糕，還沒切</span><code>片數 = 0</code>
+      <span>接下來切 10 刀</span><code>for 刀 in range(10):</code>
+      <span class="in">每切一刀，就多一片</span><code class="in">片數 = 片數 + 1</code>
+      <span>跟客人說切好了</span><code>print("切好", 片數, "片")</code>
+    </div>
+    <aside class="say" hidden>食譜跟代碼是同一種東西，都是把步驟寫下來，讓別人照著做。左邊是給師傅看的，右邊是給電腦看的，一行對一行。右邊這段是真的 Python，而且 Python 真的可以用中文取名字。師傅照食譜做，端出來的是蛋糕。電腦照代碼做，端出來的是畫面。</aside>
+  </section>
+
+  <section data-chapter="代碼是什麼">
+    <h2>電腦很聽話，可是完全不會猜</h2>
+    <div class="body">
+      <p class="speech">「幫我把蛋糕切一下。」</p>
+      <div class="two">
+        <div><b>資深師傅聽到</b><p>看一下現場有八個人，切八片、擺盤、附叉子。</p></div>
+        <div class="dark"><b>電腦聽到</b><p>切幾片？多厚？從哪邊開始？<br>切完放哪裡？切到什麼時候停？</p></div>
+      </div>
+      <p class="punch">沒寫的，它不會做。寫錯的，它照做。</p>
+    </div>
+    <aside class="say" hidden>跟師傅講話，你可以講一半，他會自己補。電腦不會。你說切一下，它會問你切幾片、多厚、什麼時候停。所以寫代碼最難的地方其實是把話講完整，打字反而是小事。這件事等一下講 AI 的時候會再回來。</aside>
+  </section>
+
+  <section data-chapter="代碼是什麼">
+    <h2>「執行」就是一行一行照著做</h2>
+    <div class="body split stepper" id="stepper">
+      <div>
+        <pre class="code big"><span>片數 = 0</span><span>for 刀 in range(3):</span><span>    片數 = 片數 + 1</span><span>print("切好", 片數, "片")</span></pre>
+        <div class="controls"><button id="stepNext">執行下一行</button><button id="stepReset" class="plain">重來</button></div>
+      </div>
+      <div class="machine">
+        <div><small>電腦現在做的事</small><p id="stepSay">還沒開始。</p></div>
+        <div><small>它記著的東西</small><output id="stepMemory">（空的）</output></div>
+        <div><small>畫面上看到的</small><output id="stepScreen">（空的）</output></div>
+      </div>
+    </div>
+    <aside class="say" hidden>大家常聽到「執行」、「跑程式」，就是這件事。我按一下，它做一行。注意右邊那格，它會把片數記在腦袋裡。做到第三行又跳回第二行，因為我們叫它重複三次。它沒有比較聰明，只是做得非常快，一秒可以做幾億次。</aside>
+  </section>
+
+  <section data-chapter="代碼是什麼">
+    <h2>少一個逗號，整份都停工</h2>
+    <div class="body split" id="comma">
+      <div>
+        <pre class="code big">const settings = {
+  title: '蛋糕連切賽',
+  seconds: 15<button id="commaKey" aria-pressed="true" aria-label="拿掉或補回逗號">,</button>
+  cta: '認識這款蛋糕'
+};</pre>
+        <p class="hint">點一下那個逗號，把它拿掉。</p>
+      </div>
+      <div class="machine"><div><small>瀏覽器真實的反應</small><output id="commaResult"></output></div><p id="commaWhy"></p></div>
+    </div>
+    <aside class="say" hidden>這是剛才遊戲的設定檔，我刪短了。我把一個逗號拿掉，右邊是瀏覽器真的吐出來的錯誤訊息，沒有造假。人看到少一個逗號會自己腦補，電腦直接停工。所以以前學寫程式很挫折，一半時間都在找逗號。這種事現在交給 AI 找最快。</aside>
+  </section>
+
+  <section data-chapter="代碼是什麼">
+    <h2>電腦最底層只認得 0 和 1</h2>
+    <div class="body split">
+      <div class="bits">
+        <label>打一個字試試 <input id="bitInput" value="蛋" maxlength="2" autocomplete="off"></label>
+        <output id="bitOut"></output>
+        <p id="bitSay"></p>
+      </div>
+      <div class="translate">
+        <div><b>人話</b><span>「按一下就多一片」</span></div>
+        <i>↓</i>
+        <div class="dark"><b>代碼</b><span>片數 = 片數 + 1</span></div>
+        <i>↓</i>
+        <div><b>0 和 1</b><span>電路的開和關</span></div>
+      </div>
+    </div>
+    <aside class="say" hidden>可以請學員喊一個字來打。每個中文字在電腦裡通常是三組、二十四個 0 和 1。人沒辦法直接寫這種東西，所以發明了代碼，它站在中間，人看得懂，機器也翻得動。你可以把代碼想成人跟機器都能讀的共同語言。</aside>
+  </section>
+
+  <section data-chapter="代碼是什麼">
+    <h2>為什麼有這麼多種語言？因為工作不一樣</h2>
+    <div class="body jobs">
+      <div><b>HTML</b><span>放東西</span><p>標題、照片、按鈕</p><em>蛋糕本體</em></div>
+      <div><b>CSS</b><span>打扮</span><p>顏色、大小、排列</p><em>外層裝飾</em></div>
+      <div><b>JavaScript</b><span>反應</span><p>按下去會怎樣</p><em>門市店員</em></div>
+      <div class="dark"><b>Python</b><span>計算</span><p>整理資料、算數字</p><em>中央廚房</em></div>
+    </div>
+    <aside class="say" hidden>就像廚房裡有麵包刀、刮刀、擠花袋，工作不同，工具就不同。前面三個住在網頁裡，第四個通常住在後面。今天聽到這四個名字不用緊張，你只要知道它們各自管什麼。世界上還有幾百種語言，先認識這四個就夠用了。</aside>
+  </section>
+
+  <section class="chapter stop" data-chapter="動手 1" id="stop1">
+    <div class="split wide-right">
+      <div><p class="count">動手 1</p><h2>改一個數字<br>遊戲就變了</h2><p>約 5 分鐘，不用裝任何東西</p></div>
+      <ol><li>下載練習包，解壓縮，把 event 複製成 cake-v1 和 cake-v2</li><li>用記事本打開 cake-v2 的 settings.js，把 15 改成 20，存檔</li><li>雙擊 index.html，玩一局，看是不是變成 20 秒</li></ol>
+    </div>
+    <div class="controls"><a class="button" data-start>開始動手 →</a><a class="button ghost" href="amo-practice.zip" download="練習包.zip">下載練習包</a><a class="skip" data-skip>先跳過，繼續講理論</a></div>
+    <aside class="say" hidden>剛才一直說代碼就是字，現在自己改一次看看。先解壓縮再打開，不要直接在壓縮檔裡改。Windows 的人注意，settings.js 不要雙擊，要按右鍵，選「開啟檔案」，再選記事本。Mac 用「文字編輯」打開。改完記得存檔，再重新整理。先做完的人，幫旁邊的看一下逗號有沒有不見。</aside>
+    <ol class="path" hidden>
+      <li value="39">先認識這五個檔案。問大家，要改秒數，你猜是哪一個？讓他們喊出來再往下。</li>
+      <li value="50">只改秒數，別的都不能變。先想好哪些東西不該動，改完才知道有沒有改壞。</li>
+      <li value="51">改之前先留一份能玩的，這個習慣一輩子受用。cake-v1 放著不動，等一下只改 cake-v2。</li>
+      <li value="53">先切換看改完會變什麼，再換大家自己動手。逗號要留著，剛才看過少一個逗號會怎樣。大家都看到 20 秒了，再繼續。</li>
+    </ol>
+  </section>
+
+  <section data-chapter="網頁是什麼" id="c-web">
+    <h2>同一頁內容，一個是 PPT，一個是網頁</h2>
+    <div class="body twins">
+      <figure><div class="win ppt"><div class="bar"><i></i><i></i><i></i><span>蛋糕連切賽.pptx</span></div><div class="ribbon"><span>檔案</span><span>常用</span><span>插入</span><span>設計</span><span>動畫</span></div><div class="stagewrap"><div class="thumbs"><i></i><i></i><i></i></div><div class="mini"><b>蛋糕連切賽</b><small>15 秒內，你能切下幾片？</small><img src="event/cake.jpg" alt=""></div></div></div><figcaption>用 PowerPoint 打開</figcaption></figure>
+      <figure><div class="win web"><div class="bar"><i></i><i></i><i></i><span class="addr">demo.github.io/amo-cake-demo</span></div><div class="stagewrap"><div class="mini"><b>蛋糕連切賽</b><small>15 秒內，你能切下幾片？</small><img src="event/cake.jpg" alt=""></div></div></div><figcaption>用瀏覽器打開</figcaption></figure>
+    </div>
+    <aside class="say" hidden>先看這兩張。一樣有標題、一樣有照片、一樣有底色。你看得出內容差在哪嗎？其實沒差。一個是用 PowerPoint 打開，一個是用瀏覽器打開。所以我說，你會做簡報，網頁你就懂一半了。</aside>
+  </section>
+
+  <section data-chapter="網頁是什麼">
+    <h2>PPT 裡的每樣東西，網頁都有一個對應</h2>
+    <div class="body pairs">
+      <div class="head"><b>你在 PPT 做的事</b><b>在網頁裡叫做</b></div>
+      <div><span>放標題、文字框、圖片</span><b>HTML</b></div>
+      <div><span>選字型、換顏色、套佈景主題</span><b>CSS</b></div>
+      <div><span>加動畫、做「按了會跳頁」的按鈕</span><b>JavaScript</b></div>
+      <div><span>按 F5 播放</span><b>用瀏覽器打開</b></div>
+      <div><span>把 .pptx 寄給同事</span><b>把網址傳給同事</b></div>
+    </div>
+    <aside class="say" hidden>這頁是今天最重要的一頁，可以拍照。左邊每一件事你們都做過，右邊只是換了名字。HTML 就是插入文字框，CSS 就是設計那個分頁，JavaScript 就是動畫那個分頁。下次聽到工程師講這三個字，腦袋裡就換成 PowerPoint 的功能列。</aside>
+  </section>
+
+  <section data-chapter="網頁是什麼">
+    <h2>把 .pptx 拆開，裡面其實也是代碼</h2>
+    <div class="body split" id="unzip">
+      <div><div class="mini-frame"><div class="mini"><b>蛋糕連切賽</b><small>15 秒內，你能切下幾片？</small><img src="event/cake.jpg" alt=""></div></div><button id="unzipKey">拆開這份 .pptx</button></div>
+      <div class="reveal">
+        <p id="unzipBefore">.pptx 是一個壓縮檔，<br>副檔名改成 .zip 就能打開。</p>
+        <div class="code xml" id="unzipCode" hidden>
+          <code>&lt;a:off x="<mark>685800</mark>" y="<mark>2286000</mark>"/&gt;</code><span>放在哪裡</span>
+          <code>&lt;a:rPr sz="<mark>5400</mark>" b="<mark>1</mark>"&gt;</code><span>54 級字、粗體</span>
+          <code>&lt;a:srgbClr val="<mark>732238</mark>"/&gt;</code><span>酒紅色</span>
+          <code>&lt;a:t&gt;<mark>蛋糕連切賽</mark>&lt;/a:t&gt;</code><span>你打的字</span>
+        </div>
+      </div>
+    </div>
+    <aside class="say" hidden>這是真的，練習素材資料夾裡有一份「拆開看看.pptx」，先複製一份，把副檔名改成 .zip 打開，找到 ppt、slides、slide1.xml，就會看到右邊這些字，我只挑了標題那幾行。所以你做了這麼多年的簡報，電腦裡存的一直都是代碼，只是你沒看過它。</aside>
+  </section>
+
+  <section data-chapter="網頁是什麼">
+    <h2>你拖一下滑鼠，就是在改兩個數字</h2>
+    <div class="body split wide-left" id="drag">
+      <div class="dragstage" id="dragStage"><b id="dragItem">蛋糕連切賽</b></div>
+      <div class="readout">
+        <div><small>PowerPoint 記成</small><code id="dragPpt"></code></div>
+        <div><small>網頁記成</small><code id="dragWeb"></code></div>
+        <p class="hint">拖拖看左邊的標題。</p>
+      </div>
+    </div>
+    <aside class="say" hidden>請一個人上來拖。你拖標題的時候，右邊的數字一直在變，PowerPoint 存檔時記下來的就是這兩個數字。它的單位比較特別，一公分是三十六萬。滑鼠只是比較好用的筆，寫出來的東西是一樣的。以前網頁沒有這麼順手的筆，所以要請工程師用打字的。</aside>
+  </section>
+
+  <section data-chapter="網頁是什麼">
+    <h2>HTML 就是幫每段內容貼上標籤</h2>
+    <div class="body">
+      <div class="anatomy"><div><code class="tag">&lt;h1&gt;</code><span>從這裡開始是大標題</span></div><div><code>荷蘭貴族手工蛋糕</code><span>客人看到的字</span></div><div><code class="tag">&lt;/h1&gt;</code><span>大標題到這裡結束</span></div></div>
+      <div class="labels"><div><code>&lt;p&gt;</code>一段文字</div><div><code>&lt;img&gt;</code>一張圖</div><div><code>&lt;button&gt;</code>一顆按鈕</div><div><code>&lt;a&gt;</code>一個連結</div></div>
+      <p class="acro"><b>H</b>yper<b>T</b>ext <b>M</b>arkup <b>L</b>anguage　<span>會互相連結的文字，加上標記</span></p>
+    </div>
+    <aside class="say" hidden>HTML 的重點在 Markup，就是做記號。想像你拿便利貼貼在稿子上，這句是大標、這段是內文、這裡放圖、這裡放按鈕。前面貼一張開始，後面貼一張結束，有斜線的是結束。常用的標籤大概十幾個，其他查一下就有。</aside>
+  </section>
+
+  <section data-chapter="網頁是什麼">
+    <h2>改左邊的字，右邊的網頁就跟著變</h2>
+    <div class="body split live">
+      <textarea id="liveCode" spellcheck="false" aria-label="HTML 代碼">&lt;h1&gt;荷蘭貴族手工蛋糕&lt;/h1&gt;
+&lt;p&gt;今天下午茶，切一片？&lt;/p&gt;
+&lt;img src="event/cake.jpg" width="100"&gt;
+&lt;button&gt;我要訂購&lt;/button&gt;</textarea>
+      <div class="win web"><div class="bar"><i></i><i></i><i></i><span>瀏覽器</span></div><div id="liveView"></div></div>
+    </div>
+    <div class="controls center"><button data-add="&lt;h2&gt;只到這個星期天&lt;/h2&gt;">加一個小標題</button><button data-add="&lt;ul&gt;&lt;li&gt;送禮&lt;/li&gt;&lt;li&gt;自己吃&lt;/li&gt;&lt;/ul&gt;">加一份清單</button><button class="plain" id="liveReset">還原</button></div>
+    <aside class="say" hidden>這個是活的，左邊真的可以打字。先把標題改成某個同事的名字，大家就醒了。再把按鈕那行剪下來，貼到最上面，右邊的按鈕就跑到上面去。順序就是版面。你剛剛已經寫了 HTML。現在它很醜，因為還沒打扮，下一頁來處理。</aside>
+  </section>
+
+  <section data-chapter="網頁是什麼">
+    <h2>CSS 讓同一份內容換三套衣服</h2>
+    <div class="body split" id="styles">
+      <div>
+        <div class="options"><button aria-pressed="true">奶油酒紅</button><button aria-pressed="false">夜市霓虹</button><button aria-pressed="false">極簡黑白</button></div>
+        <pre class="code big" id="styleCode"></pre>
+      </div>
+      <div class="dress" id="dress"><h3>荷蘭貴族手工蛋糕</h3><p>今天下午茶，切一片？</p><span>我要訂購</span></div>
+    </div>
+    <aside class="say" hidden>三套看起來差很多，但是字一個都沒改，HTML 完全一樣，只換了 CSS。這就是 PowerPoint 的佈景主題。所以改版的時候可以問自己，我要改的是內容還是衣服？講得出這個差別，AI 跟工程師都會覺得你很懂。</aside>
+  </section>
+
+  <section data-chapter="網頁是什麼">
+    <h2>JavaScript 決定按下去會發生什麼事</h2>
+    <div class="body split" id="jsdemo">
+      <pre class="code big"><span>按鈕.onclick = () =&gt; {</span><span>  片數 = 片數 + 1</span><span>  畫面.textContent = 片數 + ' 片'</span><span>}</span></pre>
+      <div class="press"><output id="jsCount">0 片</output><button id="jsCut">切一片</button></div>
+    </div>
+    <aside class="say" hidden>按右邊的按鈕，看左邊亮起來的那幾行。意思是說，等有人按這顆按鈕，就把片數加一，再把畫面上的字換掉。沒有人按，它就在那邊等。這就是 PPT 動畫裡的「按一下時觸發」，只是這裡可以算數、可以記東西，所以能做成遊戲。</aside>
+  </section>
+
+  <section data-chapter="網頁是什麼">
+    <h2>三層疊起來，就是剛才的遊戲</h2>
+    <div class="body split" id="layers">
+      <div class="layerlist"><button aria-pressed="true"><b>只有 HTML</b><span>東西都在，還沒打扮</span></button><button aria-pressed="false"><b>加上 CSS</b><span>變漂亮了，按了沒反應</span></button><button aria-pressed="false"><b>再加 JavaScript</b><span>會倒數、會計分，可以玩</span></button></div>
+      <div class="device"><iframe id="layerFrame" title="三層示範" tabindex="-1"></iframe></div>
+    </div>
+    <aside class="say" hidden>從上往下按。第一個很醜，但是該有的都有。第二個跟遊戲長得一模一樣，你按開始挑戰，沒有反應，因為還沒有人教它按下去要幹嘛。第三個才是完整的遊戲。所以下次網頁怪怪的，你可以先判斷，是少東西、是醜、還是按了沒反應，三種問題在三個不同的地方。</aside>
+  </section>
+
+  <section data-chapter="網頁是什麼" id="naked">
+    <h2>你現在看的這份簡報，也是一個網頁</h2>
+    <div class="body split">
+      <div><p>標題、照片、下面的翻頁按鈕，全部都是 HTML。</p><p>把 CSS 拿掉，就會看到它本來的樣子。</p><button id="nakedKey">拿掉這份簡報的 CSS</button></div>
+      <img src="event/cake.jpg" width="220" alt="荷蘭貴族手工蛋糕示意圖">
+    </div>
+    <aside class="say" hidden>我今天用的這份就不是 PowerPoint 做的，它是一個 HTML 檔，用 Chrome 打開。按下去，衣服就脫掉了，只剩下字、圖片跟按鈕。再按一次穿回來。所以網頁跟簡報真的可以是同一個東西。</aside>
+  </section>
+
+  <section data-chapter="網頁是什麼">
+    <h2>瀏覽器就是網頁的播放器</h2>
+    <div class="body players">
+      <div><b>.pptx</b><i>→</i><b class="dark">PowerPoint</b><i>→</i><span>投影幕上的簡報</span></div>
+      <div><b>.mp3</b><i>→</i><b class="dark">Spotify、音樂 App</b><i>→</i><span>喇叭裡的歌</span></div>
+      <div class="on"><b>.html</b><i>→</i><b class="dark">Chrome、Safari</b><i>→</i><span>螢幕上的網頁</span></div>
+      <p class="punch">檔案裡只有字。畫面是播放器當場畫出來的。</p>
+    </div>
+    <aside class="say" hidden>大家都遇過，簡報拿到別人的電腦，字型就跑掉。網頁也一樣，在 Chrome 好好的，到 Safari 可能歪一點。原因都是檔案裡面只寫了要什麼，真正畫的是播放器。所以網頁做完，一定要用真的手機打開看一次。</aside>
+  </section>
+
+  <section data-chapter="網頁是什麼">
+    <h2>在自己的螢幕上，你可以改掉任何網頁</h2>
+    <div class="body split wide-left" id="fake">
+      <div class="win web"><div class="bar"><i></i><i></i><i></i><span class="addr">你的瀏覽器</span><button id="fakeReload">↻ 重新整理</button></div><div class="fakepage"><h3 contenteditable="true" spellcheck="false">15 秒蛋糕連切賽</h3><p contenteditable="true" spellcheck="false">第一名可以得到：掌聲</p></div></div>
+      <div><p>點左邊的字，直接改。</p><p>再按「重新整理」，又變回來了。</p><p class="punch">網站先傳一份給你，<br>改到的只是你那一份。</p></div>
+    </div>
+    <aside class="say" hidden>先在這頁把獎品改成一台車，再按重新整理。真的網站也可以，現場打開任何一個網站，在標題上按右鍵選「檢查」，雙擊那段字就能改。這代表兩件事。第一，網頁是傳一份到你電腦，再當場畫出來的。第二，網頁截圖很好造假，所以做公關的看到截圖，要去開原本的網址確認。</aside>
+  </section>
+
+  <section data-chapter="網頁是什麼">
+    <h2>螢幕變窄，網頁會自己重新排版</h2>
+    <div class="body">
+      <div class="reflow" id="reflow"><iframe title="活動介紹頁" tabindex="-1"></iframe></div>
+      <label class="slider"><span>手機</span><input type="range" id="reflowWidth" min="360" max="1100" value="1100" aria-label="畫面寬度"><span>電腦</span><output id="reflowOut">1100</output></label>
+    </div>
+    <aside class="say" hidden>慢慢往左拉。電腦上是左右兩欄，拉到手機寬度就自己變成上下一欄。PPT 的紙張大小是固定的，放到手機上字就小到看不見。網頁沒有固定的紙張大小，它會看螢幕多寬再決定怎麼排。這是網頁跟簡報第一個真正不同的地方。</aside>
+  </section>
+
+  <section data-chapter="網頁是什麼">
+    <h2>那什麼時候做 PPT，什麼時候做網頁？</h2>
+    <div class="body two tall">
+      <div><b>PPT 比較順手</b><p>有人在旁邊講</p><p>內部開會，看完就算</p><p>對方要接著改</p></div>
+      <div class="dark"><b>網頁比較順手</b><p>客人自己用手機看</p><p>要按、要填、要玩</p><p>內容會一直更新</p><p>想知道有多少人點</p></div>
+    </div>
+    <aside class="say" hidden>兩個都是好工具，看用在哪裡。你人在現場講，用 PPT。客人半夜自己滑手機看，用網頁。可以問大家，手上哪一份 PPT 或 PDF 其實應該做成網頁？例如給客人的禮盒型錄、門市活動辦法。先記下來，最後實作可以用。要知道多少人點，還要另外裝追蹤工具，網頁本身不會自動給你數字。</aside>
+  </section>
+
+  <section class="chapter stop" data-chapter="動手 2" id="stop2">
+    <div class="split wide-right">
+      <div><p class="count">動手 2</p><h2>只帶走 index.html<br>會少掉什麼？</h2><p>約 4 分鐘</p></div>
+      <ol><li>把 cake-v2 的 index.html 單獨複製到一個空資料夾，雙擊打開</li><li>看看照片、顏色、按鈕，哪些不見了、哪些按了沒反應</li><li>把其他檔案也放進去，重新整理，看它們一個一個回來</li></ol>
+    </div>
+    <div class="controls"><a class="button" data-start>開始動手 →</a><a class="button ghost" href="amo-practice.zip" download="練習包.zip">下載練習包</a><a class="skip" data-skip>先跳過，繼續講理論</a></div>
+    <aside class="say" hidden>剛才說網頁是三層疊起來的，現在自己拆一次。只拿 HTML 走，字還在，但是照片、顏色跟反應都沒了。以後同事說「網頁寄給你了」，結果打開來醜醜的，你就知道是檔案沒有帶齊。</aside>
+    <ol class="path" hidden>
+      <li value="37">你剛才看到的就是這張圖。瀏覽器先讀首頁，再照著裡面寫的，去旁邊找照片、樣式和程式，找不到就空著。</li>
+      <li value="40">這是 JavaScript 那一層在做的事。按一下是事件，剩幾秒、切了幾片，是它現在記著的東西。</li>
+      <li value="41">先讓大家猜，15 秒整的那一刀算不算？再請人上來按兩邊。這種規則你沒講清楚，工程師或 AI 就會自己決定。</li>
+    </ol>
+  </section>
+
+  <section data-chapter="Python 是什麼" id="c-python">
+    <h2>門市看得到，後場看不到</h2>
+    <div class="body shop">
+      <div><i class="art art5"></i><b>前端＝門市</b><p>客人看得到、按得到的畫面。</p><p>在客人的手機裡跑。</p><em>HTML、CSS、JavaScript</em></div>
+      <div class="dark"><i class="art art7"></i><b>後端＝中央廚房</b><p>算金額、查庫存、記訂單。</p><p>在公司的主機裡跑。</p><em>Python 常常在這裡上班</em></div>
+    </div>
+    <aside class="say" hidden>前面講的都是門市。客人走進來看到裝潢、看到櫃台、按服務鈴。但是蛋糕在哪裡做？在後面的中央廚房，客人看不到。網站也一樣，看得到的叫前端，看不到的叫後端。Python 就常常在後端上班，當然後端也有別的語言，不是只有它。</aside>
+  </section>
+
+  <section data-chapter="Python 是什麼">
+    <h2>HTML 負責擺，Python 負責算</h2>
+    <div class="body two">
+      <div><b>HTML：這裡放一個數字</b><pre class="code big">&lt;h1&gt;今天賣了 50 盒&lt;/h1&gt;</pre><p>50 是人打上去的。明天要自己改。</p></div>
+      <div class="dark"><b>Python：把數字算出來</b><pre class="code big">業績 = [12, 30, 8]
+print("今天賣了", sum(業績), "盒")</pre><p>換一組數字，答案自己會變。</p></div>
+    </div>
+    <aside class="say" hidden>這兩個常常被放在一起講，但它們是不同的東西。HTML 是在描述，這裡有一個標題。它不會算數。Python 是在下指令，把這些加起來，印出來。用 Office 來想，HTML 比較像 PowerPoint，Python 比較像會自己動的 Excel。數字是舉例，不是真的業績。順便講個冷知識，Python 這個名字不是蟒蛇，是一個英國喜劇團體。</aside>
+  </section>
+
+  <section data-chapter="Python 是什麼">
+    <h2>三家店的業績，叫 Python 看一遍</h2>
+    <div class="body split wide-left" id="pyrun">
+      <pre class="code big">業績 = {"A 店": 12, "B 店": 30, "C 店": 8}
+
+for 店, 盒數 in 業績.items():
+    if 盒數 &lt; 10:
+        print(店, "只賣", 盒數, "盒，去關心一下")
+
+print("今天一共", sum(業績.values()), "盒")</pre>
+      <div class="machine"><div><small>執行結果</small><output id="pyOut">（還沒執行）</output></div><button id="pyKey">執行</button><p class="hint">示意數字</p></div>
+    </div>
+    <aside class="say" hidden>先不要按，請大家用唸的。業績有三家店，每一家店看一遍，如果盒數小於十，就印出去關心一下。最後印總數。唸得懂對不對？很接近英文句子。三家店你用眼睛看就好，三百家店、每天看一次，就值得寫成代碼。</aside>
+  </section>
+
+  <section data-chapter="Python 是什麼">
+    <h2>重複、量大、有規則的事，就交給 Python</h2>
+    <div class="body chores">
+      <div><strong>12</strong><p>個月的業績 Excel<br>合併成一張表</p></div>
+      <div><strong>300</strong><p>張商品照<br>縮成同一個尺寸</p></div>
+      <div><strong>5,000</strong><p>則留言，挑出<br>有提到「配送」的</p></div>
+      <div><strong>每天 9 點</strong><p>把昨天的數字<br>寄給主管</p></div>
+    </div>
+    <aside class="say" hidden>這四件都是行銷每天在做的苦工。判斷的方法很簡單，同樣的動作要做很多次，而且講得出規則，就可以交給 Python。可以問大家，你上個禮拜有沒有一件事是複製貼上超過五十次的？那件事就是你第一個可以請 AI 寫的小程式。</aside>
+  </section>
+
+  <section data-chapter="Python 是什麼">
+    <h2>客人按下「訂購」，後面跑了一圈</h2>
+    <div class="body" id="order">
+      <div class="map illustrated arrows trip"><div><i class="art art5"></i><b>客人的手機</b><span>按下「訂購」</span></div><div><i class="art art8"></i><b>網路</b><span>把訂單送到主機</span></div><div><i class="art art7"></i><b>Python</b><span>查庫存、算金額</span></div><div><i class="art art3"></i><b>資料庫</b><span>記下這筆訂單</span></div><div><i class="art art5"></i><b>客人的手機</b><span>看到「訂購成功」</span></div></div>
+      <div class="controls center"><button id="orderNext">按下「訂購」</button><p id="orderSay">畫面很單純，後面有好幾個人在忙。</p></div>
+    </div>
+    <aside class="say" hidden>一站一站按。手機只負責收集你按了什麼，然後把訂單送出去。後面的程式查庫存、算錢，資料庫負責記住，再把結果送回來。所以純 HTML 的活動頁，我們今天就做得出來。要收訂單、要抽獎、要全台排行，就需要後面這一段，這時候要找工程師一起。</aside>
+  </section>
+
+  <section data-chapter="Python 是什麼">
+    <h2>猜猜看，這件事要用到誰？</h2>
+    <div class="body quiz">
+      <button data-answer="HTML＋CSS"><span>中秋禮盒介紹頁</span><b>？</b></button>
+      <button data-answer="再加 JavaScript"><span>頁面上的倒數計時</span><b>？</b></button>
+      <button data-answer="Python"><span>合併 12 份業績 Excel</span><b>？</b></button>
+      <button data-answer="JavaScript 就夠"><span>在自己手機上玩切蛋糕</span><b>？</b></button>
+      <button data-answer="前端＋後端＋資料庫"><span>全台玩家排行榜，第一名送禮盒</span><b>？</b></button>
+    </div>
+    <aside class="say" hidden>先讓大家舉手猜，再點開。第四題跟第五題放在一起看，同樣是切蛋糕，自己玩只要前端，要比全台名次，成績就得送回同一個地方，還要防止有人改自己手機上的分數，剛才大家都試過改網頁有多容易。這樣你就知道，為什麼有些需求工程師說要兩天，有些要兩個月。</aside>
+  </section>
+
+  <section class="chapter stop" data-chapter="動手 3" id="stop3">
+    <div class="split wide-right">
+      <div><p class="count">動手 3</p><h2>重新整理之後<br>成績還在嗎？</h2><p>約 3 分鐘，用手機也可以</p></div>
+      <ol><li>玩一局，記下你的片數</li><li>再玩一局，看最高紀錄有沒有留著</li><li>按重新整理再玩一次，剛才的紀錄還在嗎？</li></ol>
+    </div>
+    <div class="controls"><a class="button" data-start>開始動手 →</a><a class="button ghost" href="event/index.html" target="_blank">開啟遊戲 ↗</a><a class="skip" data-skip>先跳過，繼續講理論</a></div>
+    <aside class="say" hidden>這個小實驗是要讓大家自己感覺到，為什麼需要後場。遊戲只在你自己的手機上跑，沒有人幫你記，一重新整理就忘了。旁邊的人也看不到你的成績。</aside>
+    <ol class="path" hidden>
+      <li value="42">第一局 60 片，第二局 35 片。先猜重新整理以後最高紀錄是多少，再切換給大家看。</li>
+      <li value="47">左邊是門市，右邊是中央廚房。只是好玩，左邊就夠了。第一名要送禮盒，就一定要有右邊。</li>
+      <li value="49">三種需求聽起來很像，工程差很多。以後開需求，先講清楚誰要看到成績、要留多久。</li>
+    </ol>
+  </section>
+
+  <section data-chapter="AI 幫了哪一段" id="c-ai">
+    <h2>工具都三十幾歲了，變的是誰來寫</h2>
+    <div class="body timeline">
+      <div class="years"><div><b>1987</b><span>PowerPoint</span></div><div><b>1991</b><span>網頁公開<br>Python 第一版</span></div><div><b>1995</b><span>JavaScript</span></div><div><b>2022</b><span>ChatGPT</span></div><div class="now"><b>2025</b><span>Vibe Coding<br>這個詞出現</span></div></div>
+      <div class="shift"><div>以前，人要學會機器的語言</div><i>→</i><div class="dark">現在，機器聽得懂人的語言</div></div>
+    </div>
+    <aside class="say" hidden>今天講的東西其實都很老，比在座有些人還老。HTML 沒有變、Python 沒有變。變的是以前要有人去學這些語言，現在你講中文，AI 幫你寫。Vibe Coding 這個詞是 2025 年 2 月，AI 研究員 Karpathy 在網路上隨手發文講出來的，意思是跟著感覺，用講的寫程式。</aside>
+  </section>
+
+  <section data-chapter="AI 幫了哪一段">
+    <h2>AI 寫代碼，靠的是一直接下一個字</h2>
+    <div class="body guess-next" id="nextword">
+      <div><code>&lt;button&gt;切一片&lt;/<mark>＿＿</mark></code><button data-fill="button&gt;">接下去</button><p hidden>幾乎只有一種接法。代碼規則很死，所以很好猜。</p></div>
+      <div><span>這場蛋糕比賽，贏的人是<mark>＿＿</mark></span><button data-fill="切最薄？最整齊？最多？">接下去</button><p hidden>怎麼接都通順。你沒講清楚，它就挑一個。</p></div>
+    </div>
+    <aside class="say" hidden>這是簡化的說法，但是很好用。AI 讀過非常多文字跟代碼，它做的事就是看前面，猜下一段最合理的是什麼。代碼格式很固定，它猜得很準，所以逗號、括號這種事它很少錯。但是你的需求只有你知道，你沒說，它就自己挑一個最常見的。所以要練的是把話說清楚。</aside>
+  </section>
+
+  <section data-chapter="AI 幫了哪一段">
+    <h2>網頁全部是字，剛好是 AI 最會的事</h2>
+    <div class="body" id="chain">
+      <div class="options"><button aria-pressed="true">按鈕換成酒紅色</button><button aria-pressed="false">標題放大</button><button aria-pressed="false">改成玩 20 秒</button></div>
+      <div class="chain">
+        <div><small>你說</small><p id="chainSay"></p></div><i>AI 翻譯 →</i>
+        <div class="dark"><small>代碼</small><code id="chainCode"></code></div><i>瀏覽器播放 →</i>
+        <div class="result" id="chainView"><small>你看到</small><h3>蛋糕連切賽</h3><p>15 秒內，你能切下幾片？</p><span>開始挑戰</span></div>
+      </div>
+      <p class="punch">中間那格交給機器。你顧好兩頭，話說清楚，結果看仔細。</p>
+    </div>
+    <aside class="say" hidden>這頁把今天全部串起來。你說一句中文，AI 翻成代碼，瀏覽器把代碼畫成畫面。AI 不用拿滑鼠拉文字框，它是用寫的，而網頁從頭到尾都是字，所以它做網頁特別快。順帶一提，現在 AI 幫你做 PPT，很多也是在背後寫代碼產生的，跟剛才拆開的那份是同一件事。</aside>
+  </section>
+
+  <section data-chapter="AI 幫了哪一段" id="agent">
+    <h2>聊天 AI 只會動口，Claude Code 會用電腦</h2>
+    <div class="body two tall">
+      <div class="with-art"><i class="art art4"></i><b>聊天 AI</b><p>只看得到你貼給它的東西。</p><p>代碼給你了，<br>存檔、打開、測試，自己來。</p></div>
+      <div class="dark with-art"><i class="art art6"></i><b>Claude Code、Codex</b><p>你把一個資料夾交給它。</p><p>它自己開檔、改檔、執行，<br>看到錯誤再回去改。</p></div>
+    </div>
+    <aside class="say" hidden>同樣是 AI，差在有沒有電腦可以用。左邊像打電話問師傅，他講得很清楚，但是動手的是你。右邊像師傅直接到你家廚房，自己開冰箱、開火、試味道，做好端給你。Claude Code 是 Anthropic 做的，Codex 是 OpenAI 做的，這一類有個名字叫 Agent。產品名字一直在換，像 Codex 現在就放進 ChatGPT 的桌面版裡。有些聊天 AI 也會自己跑程式，不過通常是在它那邊的電腦跑。所以不用背名字，看一件事就好，它能不能打開你的檔案，自己動手改。</aside>
+  </section>
+
+  <section data-chapter="AI 幫了哪一段">
+    <h2>同一句話，看看是誰在跑腿</h2>
+    <div class="body errand" id="errand">
+      <div class="ask"><p>「把『開始挑戰』按鈕換成酒紅色。」</p><button id="errandNext">下一步</button></div>
+      <div class="two">
+        <div><b>聊天 AI<output></output></b><ol><li><i>AI</i>回你一段代碼</li><li><i class="you">你</i>找到要改的檔案</li><li><i class="you">你</i>貼進去，存檔</li><li><i class="you">你</i>用瀏覽器打開來看</li><li><i class="you">你</i>顏色沒變，回去再問</li></ol></div>
+        <div><b>Claude Code、Codex<output></output></b><ol><li><i>AI</i>找到要改的檔案</li><li><i>AI</i>改好，存檔</li><li><i>AI</i>用瀏覽器打開來看</li><li><i>AI</i>顏色沒變，自己再改</li><li><i class="you">你</i>看結果，決定收不收</li></ol></div>
+      </div>
+      <p class="punch" id="errandSay"></p>
+    </div>
+    <aside class="say" hidden>兩邊講同一句話，我一步一步按，大家看「你」出現幾次。左邊 AI 其實也寫對了，可是找檔案、貼上、存檔、打開來看，全部是你在跑腿，錯了還要回去問。右邊它自己找、自己改、自己打開來看，發現不對再改一次。你只剩最後一步，看結果，決定收不收。所以你的工作從跑腿變成驗收。驗收很重要，等一下會講怎麼驗。</aside>
+  </section>
+
+  <section data-chapter="AI 幫了哪一段">
+    <h2>AI 只會寫字，為什麼能用電腦？</h2>
+    <div class="body" id="shell">
+      <div class="split shell">
+        <div class="layerlist"><small>你用滑鼠</small><button aria-pressed="true"><b>打開資料夾看看</b></button><button aria-pressed="false"><b>點開檔案來讀</b></button><button aria-pressed="false"><b>複製一份當備份</b></button><button aria-pressed="false"><b>點兩下，執行程式</b></button></div>
+        <div><small>它打一行字</small><pre class="code big"><mark id="shellCmd"></mark><span id="shellOut"></span></pre></div>
+      </div>
+      <p class="punch">電腦本來就可以用打字操作，AI 剛好很會打字。</p>
+    </div>
+    <aside class="say" hidden>前面說 AI 就是一直接下一個字，它沒有手，那它怎麼用電腦？因為電腦除了滑鼠，還有另一個入口，叫終端機，就是電影裡駭客在打的那個黑畫面。打一行字，電腦做一件事。滑鼠普及以前，大家本來就是這樣用電腦的。把這個黑畫面交給 AI，它就會用電腦了。所以它能做的不只網頁，剛才講的合併十二個月 Excel、縮三百張照片，都可以直接請它做。現在也有 AI 會看螢幕、按滑鼠，道理一樣。因為它真的會動你的電腦，給它一個專門的資料夾就好，重要的檔案先留備份，它問你可不可以的時候，看懂再按。</aside>
+  </section>
+
+  <section data-chapter="AI 幫了哪一段">
+    <h2>你只說「更有質感」，AI 會怎麼猜？</h2>
+    <div class="body designs">
+      <div><b>只說「更有質感」</b><div class="guess">✦ 極速切糕王 ✦<span>立即挑戰</span></div><p>金色字、漸層底。蛋糕不見了。</p></div>
+      <div><b>說出要看到什麼</b><div class="brand"><img src="event/cake.jpg" alt="保留蛋糕切面"><div>蛋糕連切賽<span>開始挑戰</span></div></div><p>「留著蛋糕切面，奶油白底，<br>按鈕用酒紅色。」</p></div>
+    </div>
+    <aside class="say" hidden>質感這兩個字，你跟設計師講他也會頭痛，何況是 AI。左邊是它最常見的猜法，漸層、金色、閃亮亮。右邊只是把畫面講出來，要看到什麼、什麼顏色、什麼不能不見。剛才學的 HTML 和 CSS 在這裡就有用了，內容要改哪裡、衣服要換哪件，你講得出來。</aside>
+  </section>
+
+  <section data-chapter="AI 幫了哪一段" id="brief">
+    <h2>跟發包給設計師一樣，四件事先講</h2>
+    <form class="body brief" id="briefForm">
+      <label><b>要做什麼</b><input value="做一頁手機版的蛋糕連切賽活動介紹"></label>
+      <label><b>用什麼素材</b><input value="用資料夾裡的 cake.jpg 和品牌說明.md"></label>
+      <label><b>什麼不能亂動</b><input value="不要自己編價格、優惠和日期，缺的先問我"></label>
+      <label><b>怎樣算完成</b><input value="手機上不用往下滑，就看得到「前往挑戰」按鈕"></label>
+      <blockquote id="briefOut"></blockquote>
+    </form>
+    <aside class="say" hidden>你們發包給設計師或印刷廠，本來就會講這四件事。跟 AI 也一樣。最常漏掉的是第四個，怎樣算完成，沒有講，它做到哪裡都說做好了。把四格改成你自己的案子，下面會自動串成一段話，等一下實作直接複製去用。</aside>
+  </section>
+
+  <section data-chapter="AI 幫了哪一段">
+    <h2>它會很有自信地寫錯，所以一定要試吃</h2>
+    <div class="body checks">
+      <div><b>按按看</b><p>連按三次，是不是剛好多三片？</p></div>
+      <div><b>對事實</b><p>價格、優惠、檔期，它可能自己編。</p></div>
+      <div><b>換手機看</b><p>按鈕有沒有跑到畫面外面？</p></div>
+      <div class="dark"><b>機密別貼</b><p>客戶名單、密碼、還沒公開的檔期。</p></div>
+    </div>
+    <aside class="say" hidden>AI 是在猜最合理的答案，合理跟正確是兩件事。它說「已完成並測試」，你還是要自己按一次。尤其是價格跟優惠，寫錯是要負責的，這個一定要人來對。你們對味道跟品牌最熟，這種把關 AI 做不來，這就是你的工作。</aside>
+  </section>
+
+  <section class="chapter stop" data-chapter="動手 4" id="stop4">
+    <div class="split wide-right">
+      <div><p class="count">動手 4</p><h2>把電腦借給 Claude Code<br>做出第一版</h2><p>約 20 分鐘，今天的重頭戲</p></div>
+      <ol><li>開一個資料夾 cake-lab，放進照片和品牌說明</li><li>打開 Claude Code，請它先讀、先問，再動手做</li><li>雙擊打開玩一局，挑一個地方請它改</li></ol>
+    </div>
+    <div class="controls"><a class="button" data-start>開始動手 →</a><a class="button ghost" href="amo-practice.zip" download="練習包.zip">下載練習包</a><a class="skip" data-skip>先跳過，繼續講理論</a></div>
+    <aside class="say" hidden>現在換大家把電腦借給它用。只借一個資料夾，不要整台電腦都打開。每個人做出來會長得不一樣，這很正常。沒有帳號的人跟旁邊的人一組。卡住的時候，直接把畫面截圖貼給它問。</aside>
+    <ol class="path" hidden>
+      <li value="14">先開資料夾，放一張照片。第一句話請它列出檔名，確認它看到的是對的資料夾，也順便讓大家看到，它真的在看你的電腦。</li>
+      <li value="17">它會問你可不可以。判斷的方法很簡單，做這件事需要動到那裡嗎？需要才按。</li>
+      <li value="23">把品牌說明放進去，它每次都會讀，不用每次重講一遍。</li>
+      <li value="24">先不要叫它做，先叫它問。它問出來的問題，就是你沒講清楚的地方。</li>
+      <li value="25">這題讓大家選。開網頁就倒數，還是按了才倒數？你選的答案，就是等一下要告訴它的規則。</li>
+      <li value="34">貼上去，讓它做。等的時候看它在做什麼，它會自己開檔案、寫檔案。這就是剛才講的會用電腦。</li>
+      <li value="35">第一版一定有怪的地方。截圖給它看，說清楚哪裡怪、希望變怎樣，一次改一個地方。</li>
+    </ol>
+  </section>
+
+  <section data-chapter="上線和動手" id="c-net">
+    <h2>寄檔案和傳網址，差在東西放在哪裡</h2>
+    <div class="body two spread">
+      <div><b>寄 PPT</b><div class="copies"><span>你的<small>第 3 版</small></span><span>主管的<small>第 2 版</small></span><span>門市的<small>第 1 版</small></span></div><p>每個人手上一份，改了要重寄。</p></div>
+      <div class="dark"><b>傳網址</b><div class="hub"><span>你</span><span>主管</span><span>門市</span><strong>同一個網頁</strong></div><p>放在一台不關機的電腦上，大家看同一份。</p></div>
+    </div>
+    <aside class="say" hidden>網站為什麼有網址？因為那些檔案放在一台永遠不關機、連著網路的電腦上，那台電腦就叫主機，也叫伺服器。所謂雲端，就是別人的電腦。你把檔案放上去，傳一個網址，大家看的都是同一份，你改一次，全部的人都更新。</aside>
+  </section>
+
+  <section data-chapter="上線和動手">
+    <h2>網址就是地址，告訴瀏覽器去哪裡拿檔案</h2>
+    <div class="body">
+      <div class="address three"><div><b>https://</b><span>用什麼方式去</span></div><div><b>demo.github.io</b><span>哪一間店</span></div><div><b>/amo-cake-demo/</b><span>店裡的哪一個櫃位</span></div></div>
+      <div class="map illustrated arrows"><div><i class="art art5"></i><b>你按下網址</b><span>手機把要求送出去</span></div><div><i class="art art8"></i><b>DNS 查地址</b><span>用名字查出位置</span></div><div><i class="art art7"></i><b>主機送檔案</b><span>HTML、CSS、圖片</span></div><div><i class="art art1"></i><b>瀏覽器畫出來</b><span>你就看到網頁了</span></div></div>
+    </div>
+    <aside class="say" hidden>網址看起來很長，其實就是地址。中間那段是店名，後面那段是櫃位。瀏覽器先去查這個店名在哪裡，再去把檔案拿回來，最後畫給你看。整件事通常不到一秒。以後看到可疑連結，就看中間那段店名，對不對得上你認識的品牌。</aside>
+  </section>
+
+  <section data-chapter="上線和動手">
+    <h2>GitHub 專治「最終版_真的最終」</h2>
+    <div class="body two tall">
+      <div><b>你的資料夾</b><ul class="messy"><li>活動頁_v2.pptx</li><li>活動頁_最終版.pptx</li><li>活動頁_最終版2.pptx</li><li>活動頁_真的最終_主管改.pptx</li></ul></div>
+      <div class="dark"><b>GitHub 上永遠只有一份</b><ul class="log"><li>按鈕改成「再切一片」<small>今天</small></li><li>改回 15 秒<small>昨天</small></li><li>加入 20 秒連切賽<small>上週</small></li></ul><p>每次修改都有紀錄，隨時能退回去。</p></div>
+    </div>
+    <aside class="say" hidden>左邊的資料夾大家都有，不要害羞。GitHub 可以想成有修改紀錄的雲端硬碟，檔名永遠是同一個，每次改什麼、誰改的，都留一筆。它還附一個功能叫 GitHub Pages，可以把放上去的檔案直接變成網站，免費給你一個網址。要注意，公開的專案連舊版本別人都看得到，沒核准的東西不要放。</aside>
+  </section>
+
+  <section class="chapter stop" data-chapter="動手 5" id="stop5">
+    <div class="split wide-right">
+      <div><p class="count">動手 5</p><h2>把遊戲<br>變成一個網址</h2><p>課堂看示範約 5 分鐘，回家再自己做</p></div>
+      <ol><li>在 GitHub 開一個專案，放進遊戲的 5 個檔案</li><li>打開 GitHub Pages，等它變成網站</li><li>用手機打開網址，傳給旁邊的人玩</li></ol>
+    </div>
+    <div class="controls"><a class="button" data-start>開始動手 →</a><a class="skip" data-skip>先跳過，繼續講理論</a></div>
+    <aside class="say" hidden>你現在看的這份簡報，就是用等一下要教的方法上線的，網址列上看得到 github.io。課堂上我先示範一次，大家看流程就好，回家照著這幾頁自己做。有一件事先講，公開的專案誰都看得到，沒核准的圖片和文案不要放。</aside>
+    <ol class="path" hidden>
+      <li value="58">四個站，本機、GitHub、GitHub Pages、網址。前面講的都用上了。</li>
+      <li value="59">兩個網址很容易傳錯。一個是後場，看檔案用的。一個是門市，給客人看的。傳給同事的是門市那個。</li>
+      <li value="61">上傳前一定要停在這一頁。客戶資料、報價、密碼，放上去就收不回來。</li>
+      <li value="62">開一個專案，等於開一個新的雲端資料夾。</li>
+      <li value="63">放的就是剛才改成 20 秒的 cake-v2。五個檔案都要，少一個就會像動手 2 那樣缺東西。</li>
+      <li value="64">告訴 Pages 首頁在哪裡，按存檔，等一下就有網址了。</li>
+      <li value="65">拿到網址，第一件事是用自己的手機打開。開不起來就對照這兩個問題。</li>
+      <li value="66">這頁可以現場按。改好檔案、放上去、等一下、重新整理，網址從頭到尾都是同一個。</li>
+    </ol>
+  </section>
+
+  <section data-chapter="上線和動手" id="c-do">
+    <h2>換你做自己的，說一句、看一眼、改一處</h2>
+    <div class="body split wide-right">
+      <div class="rounds"><div><b>10 分</b><span>寫好需求，請 AI 做第一版</span></div><div><b>5 分</b><span>用手機看，每顆按鈕都按</span></div><div><b>10 分</b><span>跟旁邊交換，只改一處</span></div><div><b>5 分</b><span>說說你改了哪一層</span></div></div>
+      <div><blockquote>請用資料夾裡的照片和文案，做一頁手機版的活動介紹。開場放活動名稱、一句邀請和參加按鈕，接著說明時間、對象、參加方式。用奶油白底、酒紅色按鈕。缺的資訊先問我，不要自己編。首頁檔名用 index.html。</blockquote><p class="hint">沒有想法就先用這段，或回到<a data-to="brief">四格需求</a>改成自己的。<br>想照步驟做，<a data-do="70">從這裡開始</a>。</p></div>
+    </div>
+    <ol class="path" hidden><li value="70">三十分鐘的分法。先選好商品和素材，再開始叫 AI 做。</li><li value="71">活動頁或銷售頁看這一頁，指令可以直接複製去改。</li><li value="72">想做遊戲的看這一頁，至少換一條規則，才算你自己的。</li><li value="73">交換給旁邊的人用，不要解釋，看他卡在哪裡。那裡就是你下一個要改的地方。</li><li value="74">做完的標準是別人接得下去。能公開的交網址，不能公開的交檔案和待辦事項。</li></ol>
+    <aside class="say" hidden>今天有時間就現場做，沒時間就當作業，半小時夠用。題目自己選，活動介紹、禮盒型錄、門市小遊戲都可以，剛才想到「應該做成網頁」的那份 PPT 最適合。一次只改一個地方，改完馬上看。做完跟旁邊的人說，你剛才改的是 HTML、CSS 還是 JavaScript，講得出來，今天就沒白來。</aside>
+  </section>
+
+  <section data-chapter="上線和動手">
+    <h2>想多練的，這幾段回家做</h2>
+    <div class="body links" id="more">
+      <a data-do="21" data-path="21,22"><b>把品牌規則寫成檔案</b><span>讓 AI 每次都記得</span></a>
+      <a data-do="29" data-path="29,30,31,32,33"><b>把一句抱怨寫成指令</b><span>「不好按」怎麼說清楚</span></a>
+      <a data-do="54" data-path="54,55,56,57"><b>加新規則、找錯、測試</b><span>改完怎麼確定沒壞</span></a>
+      <a data-do="67" data-path="67,68"><b>交給工程師接手</b><span>哪些要請人做、怎麼交</span></a>
+      <a data-do="1"><b>從頭看完整的實作版</b><span>75 頁，一步一步</span></a>
+    </div>
+    <aside class="say" hidden>今天做的只是其中幾頁。剩下的步驟都在同一個網址裡，一頁一個動作，回家想練哪一段就點哪一段，做完會回到這一頁。</aside>
+  </section>
+
+  <section data-chapter="上線和動手">
+    <h2>考一下，這八個詞是什麼？</h2>
+    <div class="body quiz recall">
+      <button data-answer="寫給機器看的食譜"><span>代碼</span><b>？</b></button>
+      <button data-answer="放什麼東西"><span>HTML</span><b>？</b></button>
+      <button data-answer="長什麼樣子"><span>CSS</span><b>？</b></button>
+      <button data-answer="按下去會怎樣"><span>JavaScript</span><b>？</b></button>
+      <button data-answer="在後場負責算"><span>Python</span><b>？</b></button>
+      <button data-answer="網頁的播放器"><span>瀏覽器</span><b>？</b></button>
+      <button data-answer="會用電腦的 AI"><span>Agent</span><b>？</b></button>
+      <button data-answer="網頁放在哪裡的地址"><span>網址</span><b>？</b></button>
+    </div>
+    <aside class="say" hidden>一個一個請大家喊答案，再點開。如果有人用自己的比喻講出來，比我的好，就用他的。這八個詞懂了，以後跟工程師開會、跟 AI 講需求，都聽得懂對方在講哪一塊。</aside>
+  </section>
+
+  <section class="photo">
+    <div>
+      <p class="eyebrow">阿默蛋糕　行銷團隊 Vibe Coding 課</p>
+      <h2>你早就會做網頁了<br>只差換一種寫法</h2>
+      <p>下次想做簡報的時候<br>先想想，這份能不能做成網頁</p>
+      <a class="button" data-to="toc">回到目錄 →</a>
+    </div>
+    <img src="event/cake.jpg" alt="蛋糕切片與茶">
+    <aside class="say" hidden>最後一句話。你們會排版、會寫文案、知道客人在意什麼，這些才是做網頁最難的部分。寫代碼那段，現在有 AI 幫忙。下次要開 PowerPoint 之前，先停一下，想想這份是不是可以做成一個網址。謝謝大家。</aside>
+  </section>
+  <iframe id="practice" data-src="practice.html?embed" title="實作步驟" allow="clipboard-write; fullscreen" hidden></iframe>
+</main>
+<nav aria-label="投影片控制">
+  <button id="back" hidden>← 回到理論</button>
+  <button id="prev" aria-label="上一頁">←</button>
+  <button id="page" aria-label="跳到指定頁"></button>
+  <button id="next" aria-label="下一頁">→</button>
+  <a data-to="toc">目錄</a>
+  <button id="sayKey" title="另開視窗看講稿（N）">講稿</button>
+  <button id="full">全螢幕</button>
+</nav>
+<dialog id="jump">
+  <form method="dialog">
+    <label><span id="jumpLabel">跳到第幾頁</span> <input id="number" type="number" min="1" required></label>
+    <button value="go">前往</button>
+    <button value="cancel" formnovalidate>取消</button>
+  </form>
+</dialog>
+</body>
+</html>

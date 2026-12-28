@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿默蛋糕｜行銷團隊的 Vibe Coding 實作課</title>
+  <link rel="stylesheet" href="slides.css">
+  <script defer src="slides.js"></script>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23732238'/%3E%3Cpath d='M6 12h20v3H6zm0 5h20v3H6zm0 5h20v3H6z' fill='%23f1d18c'/%3E%3C/svg%3E">
+</head>
+<body>
+<main>
+  <section class="photo">
+    <div>
+      <p class="eyebrow">阿默蛋糕　行銷實作課</p>
+      <h1>把想法說清楚<br>讓 AI 做出來</h1>
+      <p>Vibe Coding 實作課<br>看懂網站、指揮 AI、驗收你的作品</p>
+      <a class="button" href="#2">開始上課 →</a>
+    </div>
+    <img src="event/cake.jpg" alt="荷蘭貴族手工蛋糕示意圖">
+  </section>
+
+  <section data-chapter="開場">
+    <h2>先玩一局，能切幾片？</h2>
+    <div class="split demo"><div><h3>15 秒蛋糕連切賽</h3><p>不停按「切一片」或連按空白鍵。每按一次切下一片，片數最多的人贏。</p><a href="event/index.html" class="button" target="_blank">開啟遊戲 ↗</a><p class="ask">你切下了幾片？<br>玩完回到這個分頁，說說哪裡最難按。</p></div><img class="phone" src="slides/game.jpg" alt="連切賽的倒數與片數"></div>
+  </section>
+
+  <section data-chapter="開場">
+    <h2>這個遊戲從一句話開始</h2>
+    <div class="conversation"><blockquote>幫我做一個阿默蛋糕的連切遊戲。玩家有 15 秒，每按一次「切一片」就加一片，時間到顯示總片數。</blockquote><div class="answer"><b>第一版</b>　試玩 → 找出問題 → 請 AI 調整</div></div>
+    <p class="note">用自然語言描述想法，讓 AI 寫程式，再根據試用結果調整，這就是 Vibe Coding。</p>
+  </section>
+
+  <section class="chapter" data-chapter="開場">
+    <h2>從剛才那一局，到自己的作品</h2>
+    <div class="route"><a href="#5"><b>說明玩法</b><span>讓 AI 理解連切賽</span></a><a href="#12"><b>開啟專案</b><span>用 Claude Code</span></a><a href="#29"><b>試做與修改</b><span>試按、找檔、驗收</span></a><a href="#58"><b>分享網址</b><span>GitHub Pages</span></a><a href="#69"><b>自己做</b><span>活動頁或小遊戲</span></a></div>
+  </section>
+
+  <section data-chapter="AI 怎麼讀你的話">
+    <h2>同一句話，兩種蛋糕</h2>
+    <div class="pair"><figure><img src="slides/cakes.jpg" alt="圓形生日蛋糕與蠟燭"><figcaption>AI 可能想到的生日蛋糕</figcaption></figure><figure><img src="slides/cakes.jpg" alt="金黃色的長條分層蛋糕"><figcaption>你想要的荷蘭貴族手工蛋糕</figcaption></figure></div>
+    <p class="note">試著補一句「請用我提供的照片，讓玩家看見一層層的蛋糕切面。」要把照片交給誰？先認識今天用的兩個工具。</p>
+  </section>
+
+  <section data-chapter="AI 怎麼讀你的話">
+    <h2>要討論玩法，還是要請 Claude Code 改檔？</h2>
+    <div class="stack"><div><b>工具層</b><span>Claude 對話<br><small>討論遊戲規則</small></span><span class="focus">Claude Code<br><small>讀檔、改程式、執行測試</small></span></div><div><b>模型層</b><span>Claude 模型　理解需求，產生文字和程式碼</span></div><div><b>技術領域</b><span>人工智慧（AI）</span></div></div>
+    <p class="note">你在最上層選工具。兩種工具都會請模型理解你的話，所以先試試看，少說一條規則會發生什麼事。</p>
+  </section>
+
+  <section data-chapter="AI 怎麼讀你的話">
+    <h2>模型會怎麼補完這句話？</h2>
+    <div class="prediction"><p>「這場蛋糕比賽，贏的人是 <strong>＿＿</strong>。」</p><div><span>切得最薄</span><span>切得最整齊</span><span>切得最多</span></div><button id="contextSwitch" aria-pressed="false">加上玩法條件</button><p id="contextAnswer" aria-live="polite">只說「切蛋糕比賽」，三種答案都說得通。</p></div>
+    <p class="note">模型依照前文產生回答。補上時間和勝負規則，才更容易得到你想做的玩法。</p>
+  </section>
+
+  <section data-chapter="AI 怎麼讀你的話">
+    <h2>對話越長，AI 要讀的內容就越多</h2>
+    <div class="tokens"><div>阿默蛋糕 15 秒連切賽</div><span aria-hidden="true">↓</span><div><b>阿默</b><b>蛋糕</b><b>15</b><b>秒</b><b>連切</b><b>賽</b></div></div>
+    <p class="note">AI 把文字拆成小單位來讀，每一小段叫一個 token。圖中只示意切法。一次能讀的量有限，哪些事值得留在對話裡？</p>
+  </section>
+
+  <section data-chapter="AI 怎麼讀你的話">
+    <h2>AI 這次能參考哪些資訊？</h2>
+    <div class="split"><div class="window"><b>這次能參考的內容（上下文）</b><div>這段對話</div><div>已附上的照片</div><div>已讀取的文件</div></div><div class="outside"><h3>還沒提供的資訊</h3><p>上次核准的文案<br>同事口頭說的規則<br>還沒讀取的雲端檔案</p></div></div>
+    <p class="note">同事口頭決定「限時 15 秒」，AI 不會知道。把這句寫進對話，或請它讀有這條規則的檔案。</p>
+  </section>
+
+  <section data-chapter="AI 怎麼讀你的話">
+    <h2>多說兩個條件，名稱會差多少？</h2>
+    <div class="lesson-tabs"><div class="options"><button aria-pressed="true">只說要取名</button><button aria-pressed="false">加上商品與玩法</button><button aria-pressed="false">再限制字數</button></div><div aria-live="polite"><article><i class="art art4" aria-hidden="true"></i><div><h3>「幫我寫一個遊戲名稱。」</h3><p>可能得到「極速挑戰王」。客人看不出要玩什麼。</p></div></article><article hidden><i class="art art5" aria-hidden="true"></i><div><h3>「替阿默蛋糕的限時切片遊戲取名。」</h3><p>可能得到「阿默蛋糕限時切片大挑戰」。玩法清楚了，手機標題卻太長。</p></div></article><article hidden><i class="art art9" aria-hidden="true"></i><div><h3>「名稱限六個字，保留蛋糕和切的動作。」</h3><p>例如「蛋糕連切賽」。五個字就讓人知道要連續切蛋糕。</p></div></article></div></div>
+    <p class="note">依序點選三種說法，比較示例。換到 Claude 對話試一次，挑出想保留的名稱，接著把決定記下來。</p>
+  </section>
+
+  <section data-chapter="AI 怎麼讀你的話">
+    <h2>對話越長，越要留下決定</h2>
+    <div class="prompt-illustration"><i class="art art9" aria-hidden="true"></i><div><blockquote>請整理我們已經確認的商品名稱、受眾、語氣和玩法。把還沒決定的地方另外列出來，先不要替我選。</blockquote></div></div>
+    <p class="note">把摘要複製到自己的筆記，下一次對話就能貼上。接下來要把這段話做成能按的畫面。</p>
+  </section>
+
+  <section data-chapter="Claude 與 AI Agent">
+    <h2>從 Claude 對話到 Claude Code</h2>
+    <div class="illustrated map arrows"><div><i class="art art4" aria-hidden="true"></i><b>Claude 對話</b><span>先把 15 秒玩法講清楚</span></div><div><i class="art art5" aria-hidden="true"></i><b>互動預覽</b><span>按一按，看看規則對不對</span></div><div><i class="art art6" aria-hidden="true"></i><b>Claude Code</b><span>把遊戲做成能交付的檔案</span></div></div>
+    <p class="note">接下來先跟著玩家走一遍，再打開電腦上的工作資料夾。</p>
+  </section>
+
+  <section data-chapter="Claude 與 AI Agent">
+    <h2>從玩家的角度，認出三個畫面</h2>
+    <div class="story">
+      <figure><img src="slides/start.jpg" alt="開始畫面"><figcaption>按「開始挑戰」</figcaption></figure>
+      <figure><img src="slides/game.jpg" alt="遊戲畫面"><figcaption>連點，片數增加</figcaption></figure>
+      <figure><img src="slides/result.jpg" alt="結算畫面"><figcaption>15 秒到，顯示成績</figcaption></figure>
+    </div>
+    <p class="note">這三張是講師版截圖。Claude 對話裡能操作的預覽稱為 Artifact。接下來要自己做一份能帶走的遊戲，先準備資料夾。</p>
+  </section>
+
+  <section data-chapter="Claude 與 AI Agent">
+    <h2>在 Claude Code 打開練習資料夾</h2>
+    <div class="split"><div class="explorer"><b>本機練習資料夾</b><div><code>cake-lab/</code>這次開啟這一層</div><div><code>├ cake.jpg</code>遊戲商品圖</div><div><code>└ …</code>等一下由 AI 建立網頁</div></div><div><h3>先準備一張照片</h3><p data-course="在桌面新增資料夾 cake-lab，把練習包 event 裡的 cake.jpg 複製進去。開啟 Claude 桌面版的 Code，選本機（Local 或 Your computer），再選 cake-lab。">在桌面新增資料夾 cake-lab，把講師包 event 裡的 cake.jpg 複製進去。開啟 Claude 桌面版的 Code，選本機（Local 或 Your computer），再選 cake-lab。</p></div></div>
+    <p class="note">輸入「請列出目前資料夾裡的檔名，先不要改檔。」確認位置是桌面的 cake-lab，裡面有 cake.jpg。今天說的「專案」就是這份作品和它的檔案。</p>
+  </section>
+
+  <section data-chapter="Claude 與 請 Agent 動手">
+    <h2>AI 只能給建議，還是也能幫忙改檔？</h2>
+    <div class="lanes"><b>請 AI 建議</b><span>貼上需求</span><span>AI 給建議</span><span>你改檔</span><b>請 Agent 動手</b><span>指定範圍</span><span>AI 讀檔、修改</span><span>有工具才能試按</span></div>
+    <p class="note">能使用工具替你做事的 AI 叫 Agent。Claude Code 就是例子。先看講師怎麼請它改一顆按鈕。</p>
+  </section>
+
+  <section data-chapter="Claude 與 AI Agent">
+    <h2>Agent 接到任務後會做什麼？</h2>
+    <div class="illustrated map arrows"><div><i class="art art4" aria-hidden="true"></i><b>理解目標</b><span>只改按鈕文字</span></div><div><i class="art art3" aria-hidden="true"></i><b>讀取檔案</b><span>找到「切一片」</span></div><div><i class="art art6" aria-hidden="true"></i><b>修改</b><span>改成「再切一片」</span></div><div><i class="art art9" aria-hidden="true"></i><b>檢查</b><span>按三次，確認片數</span></div></div>
+    <p class="note">這裡先看講師的遊戲副本，你的 cake-lab 還只有照片。要讓 Agent 動手，哪些要求可以同意？</p>
+  </section>
+
+  <section data-chapter="Claude 與 AI Agent">
+    <h2>只改一顆按鈕，要開放哪些權限？</h2>
+    <div class="request">「把『切一片』改成『再切一片』，先讓我在自己電腦上試。」</div>
+    <div class="access">
+      <div><i class="art art3" aria-hidden="true"></i><div><b>可以允許</b><p>讀取並修改遊戲副本裡的按鈕文字。</p></div></div>
+      <div><i class="art art8" aria-hidden="true"></i><div><b>這次用不到</b><p>登入公司官網、上傳或發佈新版。</p></div></div>
+    </div>
+    <p class="note">看到授權提示時，先問「完成這次修改，需要動到這個地方嗎？」</p>
+  </section>
+
+  <section data-chapter="Claude 與 AI Agent">
+    <h2>按鈕改好了，怎麼知道還能用？</h2>
+    <div class="verify-demo">
+      <div><b>先看文字</b><span class="sample-btn">切一片</span><small>原本的按鈕</small></div>
+      <div><b>再試操作</b><button id="verifyCut">再切一片</button><small>點一下，觀察片數</small></div>
+      <div><b>核對片數</b><output id="verifyCount" aria-live="polite">0 片</output><small>每按一次只加 1 片</small></div>
+    </div>
+    <p class="note">請 AI 回報「實際按了幾次？片數從多少變成多少？」只看文字，還無法確認按鈕能不能用。</p>
+  </section>
+
+  <section data-chapter="Claude 與 AI Agent">
+    <h2>遇到這三件事，先停一下</h2>
+    <div class="illustrated map caution"><div><i class="art art4" aria-hidden="true"></i><b>要求密碼</b><span>改用公司核准的登入方式。</span></div><div><i class="art art3" aria-hidden="true"></i><b>整包重寫</b><span>先問哪些檔案必須改，為什麼。</span></div><div><i class="art art8" aria-hidden="true"></i><b>直接發佈</b><span>確認版本、公開範圍和負責人。</span></div></div>
+  </section>
+
+  <section data-chapter="Claude 與 AI Agent">
+    <h2>第一個任務，先請它說明</h2>
+    <div class="prompt-illustration"><i class="art art6" aria-hidden="true"></i><div><blockquote>先看看這份蛋糕連切賽的內容，用行銷同事聽得懂的話說明玩家會看到哪幾個畫面。列出你實際讀到的資料，以及還需要我提供的資訊。先不要修改。</blockquote></div></div>
+    <p class="note">把講師包 slides 裡的 start.jpg、game.jpg、result.jpg 拖進對話，再貼上指令。看得見成績，能確定重新整理後還會保留嗎？</p>
+  </section>
+
+  <section data-chapter="讓 AI 接上你的工作">
+    <h2>把阿默的品牌規則留在專案裡</h2>
+    <div class="illustrated map arrows"><div><i class="art art3" aria-hidden="true"></i><b>帶入資料</b><span>商品名稱、核准文案</span></div><div><i class="art art6" aria-hidden="true"></i><b>整理規則</b><span>用繁體中文，不猜優惠</span></div><div><i class="art art9" aria-hidden="true"></i><b>留給下次</b><span>把確認過的內容寫成檔案</span></div></div>
+    <p class="note">剛才我們請 AI 讀遊戲畫面。下一步，讓它每次改遊戲時都能找到相同的品牌規則。</p>
+  </section>
+
+  <section data-chapter="讓 AI 接上你的工作">
+    <h2> .md 是用 Markdown 排版的純文字檔</h2>
+    <div class="md-demo"><div class="paper"><b>品牌說明.md</b><code># 商品資料<br>- 荷蘭貴族手工蛋糕<br>- 奶油白底、酒紅按鈕</code><p>存放品牌資料。需要時請 AI 讀這份檔案。</p></div><div class="paper"><b>CLAUDE.md</b><code># 專案指示<br>- 改文案前先讀品牌說明.md<br>- 保留每按一次加一片</code><p>放在資料夾第一層。Claude Code 啟動專案時會讀取這些指示。</p></div></div>
+    <p class="note">用純文字編輯器就能寫。# 表示標題，- 表示清單。這兩份範例都在講師包的「練習素材」資料夾。</p>
+  </section>
+
+  <section data-chapter="讓 AI 接上你的工作">
+    <h2>把連切賽的素材放在一起</h2>
+    <div class="illustrated map arrows"><div><i class="art art3" aria-hidden="true"></i><b>打開 cake-lab</b><span>找到剛才放的 cake.jpg</span></div><div><i class="art art9" aria-hidden="true"></i><b>從「練習素材」複製</b><span>品牌說明.md 和 CLAUDE.md</span></div><div><i class="art art6" aria-hidden="true"></i><b>重新開啟 Claude Code</b><span>選擇 cake-lab，開始新對話</span></div></div>
+    <p class="note">現在資料夾裡有三個檔案。先請 Claude Code 讀資料，等玩法談好，再請它寫程式。</p>
+  </section>
+
+  <section data-chapter="讓 AI 接上你的工作">
+    <h2>請 Claude Code 說出它還缺什麼</h2>
+    <div class="split"><div><blockquote>我要做手機版蛋糕連切賽。請先讀品牌說明.md 和 CLAUDE.md，整理已知的畫面和玩法，再問我一個會影響玩家操作的問題。先不要寫程式。</blockquote></div>
+    <div class="paper"><b>Claude Code 回覆示例</b><p>用奶油白底、酒紅按鈕，保留蛋糕切面。每局 15 秒，按一次加一片。</p><p>這 15 秒從什麼時候開始算？</p></div></div>
+    <p class="note">兩份檔案都沒寫倒數的起點。假設玩家要花 5 秒讀規則，兩種設計會差多少？</p>
+  </section>
+
+  <section data-chapter="讓 AI 接上你的工作">
+    <h2>讀完規則，還剩幾秒能切蛋糕？</h2>
+    <div class="split demo"><div class="tea" id="startChoice">
+      <div><button aria-pressed="true">開網頁就倒數</button><button aria-pressed="false">按開始才倒數</button></div>
+      <strong id="secondsLeft" aria-live="polite">剩 10 秒</strong>
+      <p id="startEffect">玩家讀規則花了 5 秒，這 5 秒也算在比賽裡。</p>
+    </div><img class="phone" src="slides/start.jpg" alt="連切賽開場，底部有開始挑戰按鈕"></div>
+    <p class="note">點選上方兩種做法，比較可玩的時間。這次希望每位玩家都能切滿 15 秒。</p>
+  </section>
+
+  <section data-chapter="讓 AI 接上你的工作">
+    <h2>把決定說成玩家看得見的變化</h2>
+    <div class="split demo"><div><blockquote>請讓玩家先看規則，按「開始挑戰」才倒數 15 秒。畫面同時顯示剩餘秒數和片數。片數從 0 開始，每按一次「切一片」就加 1。先用文字描述畫面。</blockquote></div>
+    <img class="phone" src="slides/game.jpg" alt="比賽畫面同時顯示倒數和目前片數"></div>
+    <p class="note">對照右圖，找出玩家要看的兩個數字和要按的按鈕。接著補上時間到的畫面。</p>
+  </section>
+
+  <section data-chapter="讓 AI 接上你的工作">
+    <h2>時間到，玩家還能做什麼？</h2>
+    <div class="split demo"><div><blockquote>倒數到 0 就停止計分，顯示實際成績，例如「切下 24 片」和「再玩一次」按鈕。按下去後，片數歸零，重新倒數 15 秒。先別寫程式。</blockquote></div>
+    <img class="phone" src="slides/result.jpg" alt="遊戲結束後顯示成績和再玩一次"></div>
+    <p class="note">這樣就能玩完一局，也能再挑戰。第一版只需要顯示自己的成績，先不做會員登入或排行榜。</p>
+  </section>
+
+  <section data-chapter="讓 AI 接上你的工作">
+    <h2>先把今天的工作範圍說清楚</h2>
+    <div class="prompt-illustration"><i class="art art3" aria-hidden="true"></i><div><blockquote>先記下這些限制，等我說開始再做。請使用我提供的商品資料和圖片。若需要其他資料，先問我。只做本機預覽，先不要發佈。完成後列出我可以親自驗收的項目。</blockquote></div></div>
+    <p class="note">資料和規則都準備好了。接下來把「畫面更有質感」改成 AI 能照做的指令。</p>
+  </section>
+
+  <section data-chapter="和 AI 溝通">
+    <h2>「更有質感」要怎麼說給 AI 聽？</h2>
+    <div class="designs">
+      <div><b>只說「更有質感」</b><div class="guess">✦ 極速切糕王 ✦<span>立即挑戰</span></div><p>AI 可能加上金色字和亮色背景，蛋糕反而消失了。</p></div>
+      <div><b>說出要保留的畫面</b><div class="brand"><img src="event/cake.jpg" alt="保留蛋糕切面"><div>蛋糕連切賽<span>開始挑戰</span></div></div><p>看得到商品、按鈕醒目，訪客一眼就知道從哪裡開始。</p></div>
+    </div>
+    <p class="note">試著這樣說「保留蛋糕切面，背景用奶油白，開始按鈕用酒紅色。在手機上不用往下滑就能看到按鈕。」</p>
+  </section>
+
+  <section data-chapter="和 AI 溝通">
+    <h2>把「按鈕不好按」說到能動手改</h2>
+    <div class="lesson-tabs"><div class="options"><button aria-pressed="true">誰卡住了？</button><button aria-pressed="false">給什麼資料？</button><button aria-pressed="false">改哪裡？</button><button aria-pressed="false">怎麼才算改好？</button></div><div aria-live="polite"><article><i class="art art5" aria-hidden="true"></i><div><h3>情境和動作</h3><p>第一次用手機玩的客人看得到「切一片」，按下去卻常常沒反應。</p></div></article><article hidden><i class="art art3" aria-hidden="true"></i><div><h3>附上出問題的畫面</h3><p>附上遊戲中的手機截圖，圈出「切一片」。如果只有開場照片，AI 看不到這顆按鈕。</p></div></article><article hidden><i class="art art6" aria-hidden="true"></i><div><h3>說出改動範圍</h3><p>把「切一片」加寬到整欄。保留 15 秒倒數、酒紅色和計分規則。</p></div></article><article hidden><i class="art art9" aria-hidden="true"></i><div><h3>驗收就是親手試一次</h3><p>按下開始後，不往下滑就能看見按鈕。連按三次，片數從 0 變成 3。</p></div></article></div></div>
+    <p class="note">依序點開四個問題，試著連成一段話。還不知道是哪裡不好按時，可以先請 AI 問你。</p>
+  </section>
+
+  <section data-chapter="和 AI 溝通">
+    <h2>讓 AI 幫你找出缺的資訊</h2>
+    <div class="prompt-illustration"><i class="art art4" aria-hidden="true"></i><div><blockquote>我想讓第一次玩蛋糕連切賽的人更容易上手，但還不確定是按鈕太小、規則太難懂，還是倒數不明顯。先問我三個能區分原因的問題。等我回答後，再提出一個最小的修改方案。</blockquote></div></div>
+    <p class="note">例如 AI 問「看得見但按不到，還是根本看不見？」你回答「看得見，但常按到旁邊」。下一頁就用這個答案練習。</p>
+  </section>
+
+  <section data-chapter="和 AI 溝通">
+    <h2>把一句抱怨寫成指令</h2>
+    <form id="promptForm" class="prompt-lab"><label>遇到的問題<input maxlength="65" required id="problem" value="新手用手機常按到「切一片」旁邊"></label><label>這次要改<input maxlength="65" required id="change" value="把「切一片」按鈕放大到整欄寬"></label><label>保留的規則<input maxlength="65" required id="keep" value="15 秒倒數和原本的計數"></label><label>驗收方式<input maxlength="65" required id="verify" value="我會在手機連按三次，確認增加三片"></label><button id="build" type="submit">產生指令</button></form>
+    <p class="note">用剛才試玩的感受改寫四個欄位，再按「產生指令」。</p>
+  </section>
+
+  <section data-chapter="和 AI 溝通">
+    <h2>把指令交給 AI 前，先讀一遍</h2>
+    <blockquote id="draft">新手用手機常按到「切一片」旁邊。請把「切一片」按鈕放大到整欄寬，保留 15 秒倒數和計數。我會在手機連按三次，確認增加三片。</blockquote>
+    <p class="note"><a href="#32">回上一頁修改</a>　先留著這段需求。下一頁先做第一版，試玩後再決定要改什麼。</p>
+  </section>
+
+  <section data-chapter="和 AI 溝通">
+    <h2>第一版實作｜讓 Claude Code 做出連切賽</h2>
+    <blockquote>請在 cake-lab 裡做手機版「蛋糕連切賽」，使用 cake.jpg、奶油白底和酒紅按鈕。按開始才倒數 15 秒，每點一次「切一片」加一片，時間到停止計數，顯示總片數並可重玩。以 index.html 為首頁，能直接開啟。請先在本機完成。</blockquote>
+    <p class="note">在 cake-lab 的對話貼上指令。完成後到資料夾雙擊 index.html，瀏覽器會開啟遊戲。先玩一局，再用第 33 頁的方法提修改。</p>
+  </section>
+
+  <section data-chapter="和 AI 溝通">
+    <h2>用截圖說清楚「哪裡怪」</h2>
+    <div class="split example"><div class="phone-sample"><img src="slides/game.jpg" alt="遊戲畫面，下方按鈕太靠下的模擬範例"><span>按鈕太靠下</span></div><div><blockquote>在手機上按開始後，要往下滑才看得到「切一片」。我想讓整顆按鈕出現在畫面內。請找出佔用空間的區塊，提出兩個方案，等我選好再改。</blockquote></div></div>
+    <p data-course="先附上畫面，說清楚哪一步出問題。改完再玩一局，確認倒數和片數都沒有跑掉。" class="note">先附上畫面，說清楚哪一步出問題。若是按鈕太窄，可以像下一頁這樣比較。</p>
+  </section>
+
+  <section data-chapter="和 AI 溝通">
+    <h2>按鈕變好按了，玩法還一樣嗎？</h2>
+    <div class="designs compare"><div><b>修改前｜手指容易按偏</b><div class="tap-example"><span>已切 0 片</span><button>切一片</button></div></div><div><b>修改後｜按鈕加寬</b><div class="tap-example wide"><span>已切 0 片</span><button>切一片</button></div></div></div>
+    <p class="note">兩邊各按三次，確認都加三片。接下來先收好自己的 cake-lab，大家一起打開講師包的 event，方便對照相同的檔名。</p>
+  </section>
+
+  <section data-chapter="網站怎麼運作">
+    <h2>雙擊 event 裡的 index.html，發生什麼事？</h2>
+    <div class="illustrated map arrows"><div><i class="art art3" aria-hidden="true"></i><b>index.html</b><span>打開首頁</span></div><div><i class="art art1" aria-hidden="true"></i><b>讀取資源</b><span>圖片、樣式、程式</span></div><div><i class="art art5" aria-hidden="true"></i><b>顯示畫面</b><span>等待操作</span></div></div>
+    <p class="note">瀏覽器就是你用來開網頁的 Chrome 或 Safari。它先讀首頁，再依照裡面的指示找其他檔案。只寄首頁給同事，照片就會不見。</p>
+  </section>
+
+  <section data-chapter="網站怎麼運作">
+    <h2>一顆「切一片」按鈕，分三步完成</h2>
+    <div class="layers"><div><b>HTML</b><code>&lt;button&gt;切一片&lt;/button&gt;</code><span>放一個按鈕</span></div><div><b>CSS</b><span class="slice-button">切一片</span><span>換成酒紅色</span></div><div><b>JavaScript</b><button id="liveCut">切一片</button><output id="liveCount" aria-live="polite">0 片</output><span>按下去就計數</span></div></div>
+    <p class="note">試按最右邊的按鈕。在瀏覽器裡看得到、按得到的部分叫前端。接下來看看顏色和計分各寫在哪裡。</p>
+  </section>
+
+  <section data-chapter="網站怎麼運作">
+    <h2>拆開講師版遊戲，找出要改的檔案</h2>
+    <div class="explorer"><b>event/</b><div><code>index.html</code>首頁與按鈕</div><div><code>style.css</code>顏色與版面</div><div><code>cake.jpg</code>蛋糕示意圖</div><div><code>settings.js</code>可調整的數值與文案</div><div><code>game.js</code>遊戲運作與計數</div></div>
+    <p class="note">把 15 秒改成 20 秒，找 settings.js。想讓每按一次加兩片，就要看 game.js 裡怎麼計分。</p>
+  </section>
+
+  <section data-chapter="網站怎麼運作">
+    <h2>程式怎麼記住剛才那一刀？</h2>
+    <div class="illustrated map arrows"><div><i class="art art5" aria-hidden="true"></i><b>事件</b><span>按「切一片」</span></div><div><i class="art art1" aria-hidden="true"></i><b>讀取</b><span>剩餘 8 秒</span></div><div><i class="art art6" aria-hidden="true"></i><b>判斷</b><span>還有時間</span></div><div><i class="art art9" aria-hidden="true"></i><b>狀態</b><span>片數 0 → 1</span></div></div>
+    <p class="note">點擊是「事件」。片數和剩餘時間是「狀態」，也就是程式目前記著的值。</p>
+  </section>
+
+  <section data-chapter="網站怎麼運作">
+    <h2>時間到的那一刀，算不算？</h2>
+    <div class="timing"><div><b>比賽中</b><span>已過 14.9 秒</span><button id="early">切一片</button></div><div><b>時間到</b><span>已過 15.0 秒</span><button id="late">切一片</button></div></div>
+    <output id="judgment" aria-live="polite">目前 0 片。試按兩邊的按鈕。</output>
+    <p class="note">試按兩邊的按鈕。這裡把時間固定住，方便看出最後一刀算不算。遊戲結束後，剛才的分數又能留多久？</p>
+  </section>
+
+  <section data-chapter="網站怎麼運作">
+    <h2>只靠前端暫記，成績能留多久？</h2>
+    <div class="split">
+      <div class="paper"><b>第一局切了 60 片</b><p>這版遊戲只把分數放在分頁的記憶體裡，沒有另外存檔。</p><p>假設第二局切了 35 片，最高紀錄會顯示多少？</p></div>
+      <div class="tea" id="scoreChoice"><div><button aria-pressed="true">直接再玩一次</button><button aria-pressed="false">重新整理再玩</button></div>
+        <output id="scoreResult" aria-live="polite">本頁最高紀錄 60 片</output>
+        <p id="scoreReason">同一個分頁還記得第一局，60 片仍是最高分。</p>
+      </div>
+    </div>
+    <p class="note">切換兩種玩法，看第一局的紀錄還在不在。如果把遊戲放上網，朋友打開同一個網址，也能看到你的 60 片嗎？</p>
+  </section>
+
+  <section data-chapter="網站怎麼運作">
+    <h2>同一個遊戲網址，各自的成績</h2>
+    <div class="illustrated map arrows"><div><i class="art art1" aria-hidden="true"></i><b>地端｜你的電腦</b><span>開啟 index.html 試玩<br>你切了 60 片</span></div><div><i class="art art2" aria-hidden="true"></i><b>雲端｜GitHub Pages</b><span>上傳遊戲檔案<br>取得公開網址</span></div><div><i class="art art5" aria-hidden="true"></i><b>朋友的手機</b><span>打開網址，從 0 片開始<br>看不到你的 60 片</span></div></div>
+    <p class="note">上傳的是網頁、圖片和程式。分數留在各自的瀏覽器裡。想一起玩，先把公開網址傳給朋友。下一頁拆開這串網址來看。</p>
+  </section>
+
+  <section data-chapter="網站怎麼運作">
+    <h2>拆開一個網址</h2>
+    <div class="address"><div><b>https://</b><span>連線方式</span></div><div><b>demo.github.io</b><span>主機名稱</span></div><div><b>/amo-cake-demo/</b><span>遊戲所在的資料夾</span></div><div><b>#3</b><span>跳到指定位置</span></div></div>
+    <p class="note">前面三段組成遊戲網址。最後的 #3 是簡報跳頁的例子，遊戲不需要它。瀏覽器怎麼知道要去哪裡拿檔案？</p>
+  </section>
+
+  <section data-chapter="網站怎麼運作">
+    <h2>網域、DNS、主機各管什麼？</h2>
+    <div class="illustrated map arrows"><div><i class="art art8" aria-hidden="true"></i><b>輸入網域</b><span>demo.github.io</span></div><div><i class="art art2" aria-hidden="true"></i><b>DNS</b><span>用名稱查出主機位置</span></div><div><i class="art art7" aria-hidden="true"></i><b>主機</b><span>送回網頁與圖片</span></div><div><i class="art art1" aria-hidden="true"></i><b>瀏覽器</b><span>顯示畫面</span></div></div>
+    <p class="note">主機就是存放網站檔案的電腦。DNS 幫忙找到這台電腦，網址後面的路徑再告訴它要找哪個檔案。</p>
+  </section>
+
+  <section data-chapter="網站怎麼運作">
+    <h2>同一張照片，多一個斜線就找不到？</h2>
+    <div class="lesson-tabs"><div class="options"><button aria-pressed="true">寫 cake.jpg</button><button aria-pressed="false">寫 /cake.jpg</button></div><div aria-live="polite"><article><img src="event/cake.jpg" alt="找到蛋糕照片"><div><h3>從首頁旁邊找，找到了</h3>demo.github.io/<mark>amo-cake-demo/</mark>cake.jpg</div></article><article hidden><i class="art art3" aria-hidden="true"></i><div><h3>從整個網站的最上層找，少走了一層</h3><p>demo.github.io/cake.jpg<br>這裡沒有照片，所以遊戲裡看不到蛋糕。</p></div></article></div></div>
+    <p class="note">切換兩種寫法。這個範例的照片和首頁放在同一層。若圖片沒出現，也要確認照片有上傳，檔名的大小寫完全相同。</p>
+  </section>
+
+  <section data-chapter="網站怎麼運作">
+    <h2>玩家的手機負責計分，誰來核對成績？</h2>
+    <div class="lanes choice"><b>前端</b><span>訪客的瀏覽器</span><span>切蛋糕、倒數、顯示片數</span><b>後端</b><span>公司主機上的程式</span><span>核對成績、記錄誰領過獎</span></div>
+    <p class="note">玩家可以改自己瀏覽器裡的數字。若第一名能領禮盒，要請工程師設計可信的計分和領獎方式。那今天的網站能先做到哪裡？</p>
+  </section>
+
+  <section data-chapter="網站怎麼運作">
+    <h2>靜態網站也能玩遊戲</h2>
+    <div class="illustrated map"><div><i class="art art1" aria-hidden="true"></i><b>靜態檔案</b><span>商品故事、活動辦法、單機遊戲</span></div><div><i class="art art7" aria-hidden="true"></i><b>另接服務</b><span>報名、寄信、會員登入、跨裝置排行</span></div></div>
+    <p class="note">「靜態」指每個人下載同一套檔案。檔案裡的程式在各自手機上執行，所以仍然能倒數、切蛋糕。要互相比成績，還缺什麼？</p>
+  </section>
+
+  <section data-chapter="網站怎麼運作">
+    <h2>最高分要留多久？換個需求試試</h2>
+    <div class="lesson-tabs"><div class="options"><button aria-pressed="true">只比今天這一輪</button><button aria-pressed="false">下週還想看到</button><button aria-pressed="false">全台一起排名</button></div><div aria-live="polite"><article><i class="art art5" aria-hidden="true"></i><div><h3>重新整理後，這一輪就結束了</h3><p>講師版只靠分頁暫記。只要不重新整理，就能連玩幾局比最高分。</p></div></article><article hidden><i class="art art1" aria-hidden="true"></i><div><h3>請 AI 把最高分存在這台手機的瀏覽器</h3><p>下次用同一瀏覽器開相同網站就能讀回來。清除網站資料或換手機後可能找不到。</p></div></article><article hidden><i class="art art7" aria-hidden="true"></i><div><h3>請工程師建立共用的成績紀錄</h3><p>大家的手機要把成績送到同一個地方，再取回排名。還要先決定怎麼驗證成績。</p></div></article></div></div>
+    <p class="note">先選一個需求，說說誰要讀到成績。今天保留單機玩法，接下來只改一個數字，把每局延長到 20 秒。</p>
+  </section>
+
+  <section data-chapter="改檔與驗收">
+    <h2>只想多玩 5 秒，要改哪裡？</h2>
+    <div class="split"><div class="paper"><b>預期只改秒數</b><p>15 秒 → 20 秒</p></div><div><h3>如果連字體也變了</h3><p>先請 AI 列出改了哪些檔案。拿原版比一比，找出不該變的地方。</p></div></div>
+    <p class="note">講師版把秒數放在 settings.js。動手前，先把目前能玩的 15 秒版留下來。</p>
+  </section>
+
+  <section data-chapter="改檔與驗收">
+    <h2>先留一份能用的版本</h2>
+    <div class="illustrated map arrows"><div><i class="art art3" aria-hidden="true"></i><b>event</b><span>原始資料夾</span></div><div><i class="art art3" aria-hidden="true"></i><b>cake-v1</b><span>保留原版</span></div><div><i class="art art3" aria-hidden="true"></i><b>cake-v2</b><span>只改這份副本</span></div></div>
+    <p data-course="把 event 整個複製兩次，分別命名為 cake-v1、cake-v2。cake-v1 放著不動，等一下只改 cake-v2。" class="note">把 event 整個複製兩次，分別命名為 cake-v1、cake-v2。各自雙擊裡面的 index.html，再用 Claude Code 只打開 cake-v2。</p>
+  </section>
+
+  <section data-chapter="改檔與驗收">
+    <h2>讓 Agent 先解釋，再動手</h2>
+    <div class="prompt-illustration"><i class="art art6" aria-hidden="true"></i><div><blockquote>先只讀取目前資料夾，暫時不要修改。請用行銷同事聽得懂的話，說明按下「開始挑戰」到結算之間發生什麼事。列出控制秒數、按鈕文字、片數的檔案與設定，指出你還不確定的地方。</blockquote></div></div>
+    <p class="note">回覆裡應該有 settings.js 的 seconds（每局秒數），以及 game.js 的 slices（已切片數）。現在只改秒數。</p>
+  </section>
+
+  <section data-chapter="改檔與驗收">
+    <h2>把 15 改成 20，玩家會看到什麼？</h2>
+    <div class="lesson-tabs"><div class="options"><button aria-pressed="true">15 秒版</button><button aria-pressed="false">20 秒版</button></div><div aria-live="polite"><article><div><h3>settings.js</h3><code>seconds: <mark>15</mark>,</code></div><div><h3>開場畫面</h3>「15 秒內，你能切下幾片？」</div></article><article hidden><div><h3>settings.js</h3><code>seconds: <mark>20</mark>,</code></div><div><h3>開場畫面</h3>「20 秒內，你能切下幾片？」</div></article></div></div>
+    <p data-course="用記事本打開 cake-v2 的 settings.js，把 15 改成 20，保留逗號，存檔。再雙擊 index.html，按開始看倒數。" class="note">上方只供預覽。請 Claude Code「只把目前資料夾裡 settings.js 的 seconds 改成 20，保留逗號並存檔。」重新整理遊戲，按開始看倒數。</p>
+  </section>
+
+  <section data-chapter="改檔與驗收">
+    <h2>這次請 AI 只改一個地方</h2>
+    <blockquote>只改 game.js，把遊戲中的按鈕文字從「切一片」改成「再切一片」。保留 20 秒倒數和每按一次加一片的規則。請列出修改的檔案，同步更新玩法說明，開始與重玩的文字維持原樣。</blockquote>
+    <p class="note">在 cake-v2 試按三次，應該從 0 變成 3。接著想像第 10 片時，想多給玩家一句鼓勵。</p>
+  </section>
+
+  <section data-chapter="改檔與驗收">
+    <h2>加一個規則，要測哪些畫面？</h2>
+    <blockquote>我想在切下第 10 片時顯示「完成十片！」，只出現一次。請保留每按一次加一片的規則，新一局要能再觸發。</blockquote>
+    <div class="milestone"><button id="tenCut">再切一片</button><output id="tenResult" aria-live="polite">9 片　繼續切</output><button id="tenReset">回到第 9 片</button></div>
+    <p class="note">先在這裡連按兩次，看第 10 片和第 11 片的差別。想試做這個功能，請另複製一份練習，保留 cake-v2 供上線。</p>
+  </section>
+
+  <section data-chapter="改檔與驗收">
+    <h2>按開始沒反應，怎麼讓 AI 找出原因？</h2>
+    <div class="prompt-illustration"><i class="art art1" aria-hidden="true"></i><div><blockquote>我改完秒數後，開始按鈕按了沒反應。原本可以玩。我剛改過 settings.js。請先看這個檔案的標點，找出可能的原因，說明怎麼確認。只修復這個問題，保留我改成 20 秒的設定。</blockquote></div></div>
+    <p class="note">講師在額外副本示範拿掉 seconds: 20, 最後的逗號。少了這個逗號，程式讀不懂整份設定。補回後存檔、重新整理，再按開始。</p>
+  </section>
+
+  <section data-chapter="改檔與驗收">
+    <h2>用三條測試，決定能不能交付</h2>
+    <div class="questions"><div><b>正常操作</b>開始、切一刀，蛋糕切下一片，片數加一。</div><div><b>剛好時間到</b>倒數到 0 就停止計分，顯示總片數。</div><div><b>重新開始</b>按「再玩一次」，回到 0 片，重新倒數 20 秒。</div></div>
+    <p class="note">回到 cake-v2，把這三步做完，再點一次商品連結。接下來要讓同事在自己的手機上打開這一版。</p>
+  </section>
+
+  <section data-chapter="GitHub Pages 與交接">
+    <h2>從改檔到上線，中間有幾步？</h2>
+    <div class="illustrated map arrows"><div><i class="art art1" aria-hidden="true"></i><b>本機作品</b><span>準備檔案</span></div><div><i class="art art3" aria-hidden="true"></i><b>GitHub</b><span>存放作品檔案</span></div><div><i class="art art2" aria-hidden="true"></i><b>GitHub Pages</b><span>把檔案變成網站</span></div><div><i class="art art8" aria-hidden="true"></i><b>遊戲網址</b><span>用手機驗收</span></div></div>
+    <p class="note">講師會先示範一次。你可以跟著做，也能先用簡報裡的模擬操作，整個過程都不用輸入程式指令。</p>
+  </section>
+
+  <section data-chapter="GitHub Pages 與交接">
+    <h2>兩個網址，哪個要傳給同事試玩？</h2>
+    <div class="lesson-tabs"><div class="options"><button aria-pressed="true">github.com 開頭</button><button aria-pressed="false">demo.github.io 開頭</button></div><div aria-live="polite"><article><i class="art art3" aria-hidden="true"></i><div><h3>工作用｜查看及修改檔案</h3><p>github.com/demo/amo-cake-demo<br>這裡能找到 index.html、settings.js 和修改紀錄。這個專案空間叫 Repository（儲存庫）。</p></div></article><article hidden><i class="art art5" aria-hidden="true"></i><div><h3>試玩用｜把這個網址傳給同事</h3><p>demo.github.io/amo-cake-demo/<br>同事一打開就看到蛋糕和「開始挑戰」。這是開啟 GitHub Pages 後才有的遊戲網址。</p></div></article></div></div>
+    <p class="note">點兩個網址看差別。demo 是示意帳號，amo-cake-demo 是這次的專案名稱。先從工作用的那一邊開始。</p>
+  </section>
+
+  <section data-chapter="GitHub Pages 與交接">
+    <h2>檔案存到哪裡，誰就看得到？</h2>
+    <div class="illustrated map arrows"><div><i class="art art1" aria-hidden="true"></i><b>我的電腦</b><span>存檔後只有我看到<br>同事仍看到舊版</span></div><div><i class="art art3" aria-hidden="true"></i><b>GitHub 專案</b><span>按 Commit changes<br>把這次修改存成一版</span></div><div><i class="art art8" aria-hidden="true"></i><b>遊戲網址</b><span>開啟 Pages 後<br>網站更新完成才看得到</span></div></div>
+    <p class="note">GitHub 用 Git 保留每次修改紀錄。按 Commit changes 就像存下一個有說明的版本。若專案公開，舊版的內容也能被看到。</p>
+  </section>
+
+  <section data-chapter="GitHub Pages 與交接">
+    <h2>上傳前，檢查公開範圍</h2>
+    <div class="illustrated map"><div><i class="art art8" aria-hidden="true"></i><b>可公開</b><span>核准公開的圖片、文案、程式</span></div><div><i class="art art3" aria-hidden="true"></i><b>留在內部</b><span>客戶資料、報價、密碼和存取金鑰、講師手冊</span></div></div>
+    <p class="note">Public 代表任何人都能查看。若圖片或文案還沒核准，接下來只看畫面示範，第 66 頁可以離線練習更新。</p>
+  </section>
+
+  <section data-chapter="GitHub Pages 與交接">
+    <h2>第一步｜替遊戲建立一個 GitHub 專案</h2>
+    <div class="split"><div><h3>登入 GitHub</h3><p>開啟 <a href="https://github.com/new" target="_blank">New repository ↗</a>。用自己的練習帳號，照右圖填專案名稱。確認可公開才選 Public。</p></div><div class="gh"><b>New repository</b><div>Repository name <strong>amo-cake-demo</strong></div><div>◉ Public　☑ Add README</div><span>Create repository</span></div></div>
+    <p class="note">勾選 Add README，先放一份說明檔。按 Create repository 後會看到檔案清單，接下來把遊戲放進去。</p>
+  </section>
+
+  <section data-chapter="GitHub Pages 與交接">
+    <h2>第二步｜把五個遊戲檔案放進專案</h2>
+    <div class="split"><div class="gh"><b>Code　→　Add file</b><div>Upload files</div><div>只拖入右側的 5 個遊戲檔案，略過 README.md</div><span>Commit changes</span></div><div class="explorer"><b>完成後的檔案清單</b><div><span>index.html</span><span>style.css</span></div><div><span>settings.js</span><span>game.js</span></div><div><span>cake.jpg</span><span>README.md</span></div></div></div>
+    <p class="note">從 cake-v2 拖入檔案，保留 GitHub 建好的 README.md。填「加入 20 秒連切賽」，選存到目前的 main，按 Commit changes。</p>
+  </section>
+
+  <section data-chapter="GitHub Pages 與交接">
+    <h2>第三步｜告訴 Pages 從哪裡讀取首頁</h2>
+    <div class="split"><div><h3>Settings → Pages</h3><p>main 是這個專案的主要版本，GitHub 稱它為分支。選 / (root) 表示首頁就在剛才那一層，無須再打開資料夾。</p></div><div class="gh"><b>Build and deployment</b><div>Source <strong>Deploy from a branch</strong></div><div>Branch <strong>main　/ (root)</strong></div><span>Save</span></div></div>
+    <p class="note">照右圖選好後按 Save。等 GitHub 把檔案變成網站，回到 Pages 按 Visit site。以後改 main 這份檔案，網站就會跟著更新。</p>
+  </section>
+
+  <section data-chapter="GitHub Pages 與交接">
+    <h2>拿到網址，先用手機驗收</h2>
+    <div class="url"><b>https://帳號.github.io/amo-cake-demo/</b></div><div class="illustrated map"><div><i class="art art7" aria-hidden="true"></i><b>開不起來？</b><span>在 Actions 看最新一次是否完成，再看 main 第一層有沒有 index.html。</span></div><div><i class="art art3" aria-hidden="true"></i><b>缺圖或沒樣式？</b><span>回到 Code，對照第 63 頁的檔名和大小寫，看看少了哪一個。</span></div></div>
+    <p class="note">用手機打開 Visit site 的網址，按開始確認有 20 秒。先留著這個網址，下一頁要用它看更新後的遊戲。</p>
+  </section>
+
+  <section data-chapter="GitHub Pages 與交接">
+    <h2>同事已經拿到網址，怎麼改回 15 秒？</h2>
+    <div class="split publish">
+      <div class="gh"><b>GitHub　/　amo-cake-demo　/　Code</b>
+        <div id="uploadHint" aria-live="polite">① 打開原專案的 Code。檔案清單上方顯示 main，就是第 64 頁指定給網站讀取的版本。</div>
+        <button id="uploadNext">Add file → Upload files</button>
+      </div>
+      <div class="visitor"><small>同事手機上的原網址</small><b>demo.github.io/amo-cake-demo/</b>
+        <img src="event/cake.jpg" alt="荷蘭貴族手工蛋糕"><output id="onlineTime" aria-live="polite">20 秒內，你能切下幾片？</output>
+      </div></div>
+    <p data-course="點綠色按鈕模擬更新。用 15 秒設定檔取代 GitHub 上的同名檔案，網址不用換。" class="note">點綠色按鈕模擬更新。用 15 秒設定檔取代 GitHub 上的同名檔案，保留「再切一片」。網址不用換。</p>
+  </section>
+
+  <section data-chapter="GitHub Pages 與交接">
+    <h2>秒數能自己改，那第一名領獎呢？</h2>
+    <div class="illustrated map"><div><i class="art art1" aria-hidden="true"></i><b>行銷先做</b><span>用可操作的版本說明玩法、文案和按鈕。</span></div><div><i class="art art6" aria-hidden="true"></i><b>工程一起確認</b><span>把所有人的成績排在一起，確認第一名和領獎紀錄。</span></div></div>
+    <p class="note">把問題寫成具體情境「第一名領過禮盒後，再按領取要顯示已領取。」下一步把這個需求和已經能玩的版本交給工程師。</p>
+  </section>
+
+  <section data-chapter="GitHub Pages 與交接">
+    <h2>交接時，讓對方能重現你的版本</h2>
+    <div class="prompt-illustration"><i class="art art9" aria-hidden="true"></i><div><blockquote>請根據目前的程式，寫一份給工程師的交接說明。列出要先開啟的檔案、如何開啟、已完成的操作流程、資料保存方式、還缺哪些功能和怎麼測。把我實際測過的項目和仍待確認的問題分開。</blockquote></div></div>
+    <p class="note">附上原始檔、預覽連結或錄影、手機截圖和負責窗口。請對照「工程交接.md」。</p>
+  </section>
+
+  <section data-chapter="自選實作">
+    <h2>換你做一份能交出去的作品</h2>
+    <div class="designs"><div><b>路線 A｜活動或銷售頁</b><div class="brand"><img src="event/cake.jpg" alt="蛋糕商品"><div>蛋糕連切賽<span>前往挑戰</span></div></div><p>說清楚活動辦法或商品特色，讓訪客知道怎麼參加或購買。</p></div><div><b>路線 B｜自己的小遊戲</b><div class="brand"><img src="slides/game.jpg" alt="連切賽畫面"><div>一個新玩法<span>開始挑戰</span></div></div><p>換主題或規則，讓同伴能自己玩完一局。</p></div></div>
+    <p class="note">剛才我們一起做完連切賽。接下來用同一套方法做自己的作品，選一條路線即可。</p>
+  </section>
+
+  <section data-chapter="自選實作">
+    <h2>實作 30 分鐘，從需求做到交付</h2>
+    <div class="illustrated map arrows"><div><i class="art art3" aria-hidden="true"></i><b>5 分鐘</b><span>選商品，準備圖和文案</span></div><div><i class="art art6" aria-hidden="true"></i><b>10 分鐘</b><span>請 Claude Code 做第一版</span></div><div><i class="art art5" aria-hidden="true"></i><b>10 分鐘</b><span>同伴試用，再改一處</span></div><div><i class="art art9" aria-hidden="true"></i><b>5 分鐘</b><span>交網址或工程交接單</span></div></div>
+    <p class="note">建立新的工作資料夾，放入核准的素材。<a href="#71">活動頁或銷售頁看第 71 頁</a>，<a href="#72">遊戲組到第 72 頁</a>。</p>
+  </section>
+
+  <section data-chapter="自選實作">
+    <h2>路線 A｜做一頁讓人知道怎麼參加的活動介紹</h2>
+    <div class="split">
+      <div class="campaign-demo"><img src="campaign/cake.jpg" alt="荷蘭貴族手工蛋糕"><div><b>15 秒蛋糕連切賽</b><p>活動介紹 → 參加辦法 → 進入遊戲</p><a class="button" target="_blank" href="campaign/index.html">看完整活動頁 ↗</a></div></div>
+      <div><blockquote>請用我提供的照片和活動資料，做一頁手機版活動介紹。開場放活動名稱、一句邀請和參加按鈕。接著說明時間、對象、參加步驟和常見問題。按鈕連到我指定的網址，缺少的資訊先問我。首頁用 index.html。</blockquote></div>
+    </div>
+    <p class="note">請同伴找出誰能參加、怎麼玩，再點進遊戲。做銷售頁時，把活動辦法換成選購理由，按鈕連到商品頁。<a href="#73">去互測 →</a></p>
+  </section>
+
+  <section data-chapter="自選實作">
+    <h2>路線 B｜設計自己的互動小遊戲</h2>
+    <blockquote>以連切賽的開始、遊玩、結算三個畫面為基礎，替我選的商品設計新遊戲。先提供兩個能單手操作的玩法，等我選好，再做手機版。把秒數和按鈕文案放在容易修改的位置。時間到停止計數，重玩要歸零。用 index.html 作為首頁，先在我的電腦試玩。</blockquote>
+    <p class="note">至少換一條玩法規則。請同伴自己玩一次，說出怎樣算贏、如何重新開始。</p>
+  </section>
+
+  <section data-chapter="自選實作">
+    <h2>交換作品，讓同伴找出下一個修改點</h2>
+    <div class="questions"><div><b>觀察</b>同伴第一個按的是哪裡？哪裡停了下來？</div><div><b>修改</b>只改一個地方，說清楚要保留的內容。</div><div><b>再測</b>請同伴重做剛才的動作，記下前後差異。</div></div>
+    <p class="note">需要指令範本時，回到 <a href="#32">第 32 頁</a> 填寫四個欄位，按下方頁碼，輸入 73 再確認即可回來。</p>
+  </section>
+
+  <section data-chapter="自選實作">
+    <h2>交出一份同事可以接手的作品</h2>
+    <div class="illustrated map arrows"><div><i class="art art5" aria-hidden="true"></i><b>一分鐘展示</b><span>示範修改前後的差異</span></div><div><i class="art art8" aria-hidden="true"></i><b>可以公開</b><span>交付手機測過的網址</span></div><div><i class="art art3" aria-hidden="true"></i><b>需要協作</b><span>交付原始檔和待辦事項</span></div></div>
+    <p class="note">公開前確認素材與權限。<a href="#61">回看公開前檢查與上線步驟</a>　或　<a href="#68">產生工程交接說明</a></p>
+  </section>
+
+  <section class="photo">
+    <div>
+      <p class="eyebrow">阿默蛋糕　行銷實作課</p>
+      <h2>下一次，先說出<br>你想看到的結果</h2>
+      <p>先問清楚，再改一個地方。<br>親手試過，才知道有沒有做對。</p>
+      <a class="button" href="#69">回到自選實作 →</a>
+    </div>
+    <img src="event/cake.jpg" alt="蛋糕切片與茶">
+  </section>
+</main>
+<nav aria-label="投影片控制">
+  <button id="prev" aria-label="上一頁">←</button>
+  <button id="page" aria-label="跳到指定頁"></button>
+  <button id="next" aria-label="下一頁">→</button>
+  <a href="#4">目錄</a>
+  <a href="event/index.html" target="_blank">試玩 ↗</a>
+  <button id="full">全螢幕</button>
+</nav>
+<dialog id="jump">
+  <form method="dialog">
+    <label>跳到第幾頁 <input id="number" type="number" min="1" required></label>
+    <button value="go">前往</button>
+    <button value="cancel" formnovalidate>取消</button>
+  </form>
+</dialog>
+</body>
+</html>
